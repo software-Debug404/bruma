@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bruma Cafés · Motion Design</title>
+  <meta name="description" content="Explore os cafés da Bruma, conheça as origens e ajuste sua receita de café coado ou de prensa francesa.">
+  <meta name="theme-color" content="#231b14">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="assets/bruma.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="bruma.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="preparo.css">
+  <script defer src="sacola.js"></script>
+  <script defer src="bruma.js"></script>
+  <script defer src="motion.js"></script>
+  <script defer src="preparo.js"></script>
+</head>
+<body>
+  <svg class="simbolos" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-serra" viewBox="0 0 54 40">
+      <g stroke="currentColor" fill="none" stroke-width="1.65" stroke-linecap="round">
+        <circle cx="27" cy="10.2" r="7.5" stroke="none" fill="currentColor"/>
+        <path d="M2 14q10-2 22 6t28 3M2 19q9-2 21 6t29 3M2 24q10-1 20 6t30 3M2 29q7-1 18 6t15 3M29 19q10-8 23-7M35 21q8-5 17-4"/>
+      </g>
+    </symbol>
+    <symbol id="i-seta" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-voltar" viewBox="0 0 24 24"><path d="M21 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="i-mais" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="i-menos" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+    <symbol id="i-fechar" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+    <symbol id="i-sacola" viewBox="0 0 24 24"><path d="M4 7.5h16l1 12A2 2 0 0 1 19 22H5a2 2 0 0 1-2-2.5l1-12Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-lixeira" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3m-9 0 1 15h10l1-15M10 10v7m4-7v7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m3 12 6 6L21 6"/></symbol>
+    <symbol id="i-grao" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7.7" ry="10.6" transform="rotate(39 12 12)"/><path d="M18.5 3.6c-8 .4-5.8 16.7-13 16.8"/></symbol>
+    <symbol id="i-tempo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path d="M12 6v6l4 2"/></symbol>
+  </svg>
+  <a class="pular" href="#cafes">Pular para os cafés</a>
+  <header class="cabecalho">
+    <div class="cab-linha">
+      <a class="marca" href="#inicio" aria-label="Bruma, início"><svg class="ico" aria-hidden="true"><use href="#i-serra"/></svg>Bruma</a>
+      <nav aria-label="Navegação principal"><a href="#cafes">Nossos cafés</a><a href="#origem">A Bruma</a><a href="#guia">Guia de preparo</a></nav>
+      <div class="acoes">
+        <button class="btn-sacola exige-js" data-sacola><svg class="ico" aria-hidden="true"><use href="#i-sacola"/></svg><span>Sacola (<span data-contagem>0</span>)</span></button>
+        <button class="menu-btn exige-js" aria-controls="menu" aria-label="Abrir menu" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <dialog id="menu" class="menu" aria-label="Menu principal">
+    <header><a class="marca" href="#inicio" aria-label="Bruma, início"><svg class="ico" aria-hidden="true"><use href="#i-serra"/></svg>Bruma</a><button data-fechar aria-label="Fechar menu"><svg class="ico" aria-hidden="true"><use href="#i-fechar"/></svg></button></header>
+    <nav aria-label="Páginas do site"><a href="#cafes">Nossos cafés</a><a href="#origem">A Bruma</a><a href="#guia">Guia de preparo</a></nav>
+  </dialog>
+  <main>
+    <section class="capa" id="inicio" aria-roledescription="carrossel" aria-label="Destaques da Bruma" data-cena="0">
+      <div class="fundo" aria-hidden="true">
+        <picture class="cena ativa">
+          <source media="(max-aspect-ratio: 4/5)" srcset="assets/imagens/serra-mobile.webp">
+          <source media="(max-aspect-ratio: 6/5)" srcset="assets/imagens/serra-quadrada.webp">
+          <img src="assets/imagens/serra.webp" width="1672" height="941" alt="" fetchpriority="high">
+        </picture>
+        <div class="cena"><img src="assets/imagens/colheita.webp" width="1672" height="941" alt="" fetchpriority="low"></div>
+        <div class="cena"><img src="assets/imagens/preparo.webp" width="1672" height="941" alt="" fetchpriority="low"></div>
+        <div class="serra terracota"></div>
+        <div class="serra amanhecer"></div>
+        <div class="nevoa"></div>
+      </div>
+      <div class="capa-corpo" aria-live="polite" aria-atomic="true">
+        <div class="abertura">
+          <p class="indice">Torrefação artesanal</p>
+          <h1><span>Café de</span><br><em>altitude.</em></h1>
+          <p class="linha-fina">Cafés especiais das montanhas de Minas Gerais, torrados em pequenos lotes.</p>
+          <a class="cta" href="#cafes"><span>Explorar cafés</span><svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        </div>
+      </div>
+      <div class="capa-base">
+        <div class="passos exige-js">
+          <button class="circulo" data-anterior aria-label="Destaque anterior"><svg class="ico" aria-hidden="true"><use href="#i-voltar"/></svg></button>
+          <button class="circulo" data-proximo aria-label="Próximo destaque"><svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></button>
+          <div class="regua" aria-hidden="true"><span id="atual">01</span><span class="trilho"></span><span>03</span></div>
+        </div>
+        <a class="descer" href="#cafes" aria-label="Descer para os cafés"><svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        <button class="atalho exige-js" data-produto="mantiqueira" aria-label="Escolher Mantiqueira, 250 gramas">
+          <span>Mantiqueira <small>250 g</small></span><span class="circulo"><svg class="ico" aria-hidden="true"><use href="#i-mais"/></svg></span>
+        </button>
+      </div>
+    </section>
+    <section class="selecao bloco" id="cafes" tabindex="-1" aria-labelledby="titulo-cafes">
+      <div class="chamada entrar">
+        <div><p class="indice">Seleção da casa</p><h2 id="titulo-cafes">Nossos <em>cafés.</em></h2></div>
+        <button class="texto-link exige-js" id="procurar"><svg class="ico" aria-hidden="true"><use href="#i-grao"/></svg> Escolha pelo sabor <svg class="ico diagonal" aria-hidden="true"><use href="#i-seta"/></svg></button>
+      </div>
+      <div class="cafes">
+        <article class="lote entrar" data-lote="mantiqueira">
+          <div class="retrato">
+            <img src="assets/imagens/mantiqueira.webp" alt="Café Bruma Mantiqueira, pacote de 250 g" width="1122" height="1402" loading="lazy">
+            <span class="serie">Lote 01</span>
+            <span class="circulo exige-js"><svg class="ico" aria-hidden="true"><use href="#i-mais"/></svg></span>
+          </div>
+          <div class="linha-lote"><h3><button class="escolher" data-produto="mantiqueira">Mantiqueira</button></h3><span>R$ 58,00</span></div>
+          <p>Chocolate ao leite, caramelo e laranja</p>
+        </article>
+        <article class="lote entrar" data-lote="caparao">
+          <div class="retrato">
+            <img src="assets/imagens/caparao.webp" alt="Café Bruma Caparaó, pacote de 250 g" width="1122" height="1402" loading="lazy">
+            <span class="serie">Lote 02</span>
+            <span class="circulo exige-js"><svg class="ico" aria-hidden="true"><use href="#i-mais"/></svg></span>
+          </div>
+          <div class="linha-lote"><h3><button class="escolher" data-produto="caparao">Caparaó</button></h3><span>R$ 72,00</span></div>
+          <p>Morango, mel e jasmim</p>
+        </article>
+        <article class="lote entrar" data-lote="cerrado">
+          <div class="retrato">
+            <img src="assets/imagens/cerrado.webp" alt="Café Bruma Cerrado, pacote de 250 g" width="1122" height="1402" loading="lazy">
+            <span class="serie">Lote 03</span>
+            <span class="circulo exige-js"><svg class="ico" aria-hidden="true"><use href="#i-mais"/></svg></span>
+          </div>
+          <div class="linha-lote"><h3><button class="escolher" data-produto="cerrado">Cerrado</button></h3><span>R$ 54,00</span></div>
+          <p>Cacau, castanha e rapadura</p>
+        </article>
+      </div>
+      <noscript>Este catálogo está disponível para leitura. A escolha de moagem e a sacola simulada exigem JavaScript.</noscript>
+    </section>
+    <section class="origem" id="origem" aria-labelledby="titulo-origem">
+      <img src="assets/imagens/fazenda.webp" alt="Fileiras de café nas encostas da serra, entre vales cobertos de neblina" width="1672" height="941" loading="lazy">
+      <div class="relato entrar">
+        <p class="indice">A Bruma</p>
+        <h2 id="titulo-origem">Antes do sol,<br><em>a bruma.</em></h2>
+        <p>Nosso nome vem da névoa que cobre os cafezais de Minas nas primeiras horas da manhã.</p>
+        <p>Na torrefação, provamos cada lote separado. Para o Mantiqueira, buscamos o ponto em que o caramelo encontra a acidez da laranja. Já o Caparaó sai da torra mais cedo, para preservar o aroma de jasmim.</p>
+        <a class="texto-link" href="#guia">Da torra à xícara <svg class="ico baixo" aria-hidden="true"><use href="#i-seta"/></svg></a>
+      </div>
+    </section>
+    <section class="preparo bloco" id="guia" aria-labelledby="titulo-guia">
+      <div class="preparo-foto entrar">
+        <img data-foto="coado" src="assets/imagens/preparo.webp" alt="Café coado em um filtro de cerâmica sobre uma jarra de vidro" width="1672" height="941" loading="lazy">
+        <img data-foto="prensa" src="assets/imagens/prensa.webp" alt="Prensa francesa de vidro e cobre com café em infusão" aria-hidden="true" loading="lazy">
+      </div>
+      <div class="receita entrar">
+        <p class="indice">Guia de preparo</p>
+        <h2 id="titulo-guia">Na sua <em>medida.</em></h2>
+        <div class="metodos exige-js" role="group" aria-label="Método de preparo">
+          <button aria-pressed="true" data-metodo="coado">Coado</button>
+          <button aria-pressed="false" data-metodo="prensa">Prensa francesa</button>
+        </div>
+        <div class="porcoes exige-js">
+          <span>Porções de 150 ml</span>
+          <div class="quantidade">
+            <button id="menos" class="icone-compra" aria-label="Diminuir porções"><svg class="ico" aria-hidden="true"><use href="#i-menos"/></svg></button>
+            <span id="numero">2</span>
+            <button id="mais" class="icone-compra" aria-label="Aumentar porções"><svg class="ico" aria-hidden="true"><use href="#i-mais"/></svg></button>
+          </div>
+        </div>
+        <dl class="medidas" aria-live="polite" aria-atomic="true">
+          <div><dt>Café</dt><dd id="gramas">20 g</dd></div>
+          <div><dt>Água</dt><dd id="agua">300 ml</dd></div>
+          <div><dt>Moagem</dt><dd id="textura">Média</dd></div>
+        </dl>
+        <p class="instrucao">Molhe o filtro de papel e descarte a água. Coloque o café, umedeça todo o pó com 60 ml de água quente e espere 30 segundos. Despeje o restante em círculos, aos poucos.</p>
+        <div class="tempo exige-js">
+          <button id="cronometro" class="texto-link"><svg class="ico" aria-hidden="true"><use href="#i-tempo"/></svg> <span>Iniciar preparo</span> <time>03:00</time></button>
+          <button id="zerar" hidden>Reiniciar</button>
+          <span role="status" id="aviso-tempo" class="sr"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="rodape">
+    <div class="rodape-linha">
+      <a class="marca" href="#inicio" aria-label="Bruma, início"><svg class="ico" aria-hidden="true"><use href="#i-serra"/></svg>Bruma</a>
+      <nav aria-label="Navegação no rodapé"><a href="#cafes">Nossos cafés</a><a href="#origem">A Bruma</a><a href="#guia">Guia de preparo</a></nav>
+      <a class="topo circulo" href="#inicio" aria-label="Voltar ao início"><svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></a>
+    </div>
+    <div class="final"><span>Bruma Cafés Especiais</span><span>Projeto conceitual. Compras simuladas.</span></div>
+  </footer>
+  <dialog id="painel-compra" aria-labelledby="titulo-compra"></dialog>
+  <dialog id="sabores" aria-labelledby="titulo-sabores">
+    <button class="sair circulo" data-fechar aria-label="Fechar"><svg class="ico" aria-hidden="true"><use href="#i-fechar"/></svg></button>
+    <p class="indice">Guia de sabores</p>
+    <h2 id="titulo-sabores">Como você gosta<br>do seu <em>café?</em></h2>
+    <div class="escolhas">
+      <button data-produto="mantiqueira"><span>Macio e doce<small>Chocolate ao leite, caramelo e laranja</small></span><svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></button>
+      <button data-produto="caparao"><span>Frutado e floral<small>Morango, mel e jasmim</small></span><svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></button>
+      <button data-produto="cerrado"><span>Intenso e encorpado<small>Cacau, castanha e rapadura</small></span><svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></button>
+    </div>
+  </dialog>
+</body>
+</html>

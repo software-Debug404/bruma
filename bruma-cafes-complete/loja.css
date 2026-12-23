@@ -1,0 +1,183 @@
+html:has(#loja[open]) { overflow: hidden; }
+
+#loja {
+  --linha: rgb(18 46 37 / .22);
+  --respiro: clamp(24px, 4vw, 48px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  width: min(550px, 94vw);
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+  color: var(--ink);
+  background: var(--papel);
+  font: 400 1rem/1.4 var(--sans);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  overscroll-behavior: contain;
+}
+#loja::backdrop { background: rgb(7 22 17 / .58); }
+#loja :where(h2, h3, dl, dt, dd, p, ul, fieldset, legend, button, input) { margin: 0; padding: 0; border: 0; }
+#loja button { color: inherit; font: inherit; background: none; cursor: pointer; }
+#loja :where(button, input):focus-visible { outline: 2px solid var(--laranja); outline-offset: 2px; }
+#loja button:disabled { opacity: .32; cursor: default; }
+#loja .loja-conteudo {
+  box-sizing: border-box;
+  max-height: calc(100dvh - 48px);
+  padding: var(--respiro);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#loja .loja-fechar {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: var(--papel);
+  border-radius: 50%;
+}
+#loja .loja-fechar svg { width: 24px; height: 24px; stroke: currentColor; stroke-width: 1.5; }
+#loja h2,
+#loja h3 { font: 400 clamp(44px, 5vw, 58px)/1 var(--serif); letter-spacing: -.025em; color: inherit; outline: none; }
+#loja h2 { padding-right: 20px; }
+#loja strong { font-weight: 600; }
+#loja .loja-principal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 54px;
+  padding: 10px 16px;
+  color: var(--papel);
+  background: var(--ink);
+  font-size: .938rem;
+  font-weight: 600;
+}
+#loja .loja-link {
+  display: block;
+  width: fit-content;
+  min-height: 40px;
+  margin: 10px auto -8px;
+  text-decoration-line: underline;
+  text-underline-offset: .24em;
+  font-size: .875rem;
+}
+#loja .loja-quantidade {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--linha);
+  font-size: 1rem;
+}
+#loja .loja-quantidade button { align-self: stretch; min-width: 38px; min-height: 40px; font: 400 1.25rem/1 var(--sans); }
+#loja output { min-width: 28px; text-align: center; }
+
+#loja[data-etapa="lote"] { width: min(930px, 94vw); }
+#loja[data-etapa="lote"] .loja-conteudo {
+  display: grid;
+  grid-template-columns: 4fr minmax(460px, 5fr);
+  padding: 0;
+}
+#loja .loja-foto {
+  display: grid;
+  place-items: center;
+  background: #e4d8bb;
+}
+#loja .loja-foto .pacote { width: min(56%, 226px); }
+#loja .loja-ficha { padding: var(--respiro); }
+#loja .loja-legenda { margin-bottom: 10px; color: var(--laranja); font-size: .875rem; font-weight: 600; }
+#loja .loja-ficha h2 { font-size: clamp(56px, 7vw, 80px); }
+#loja .loja-notas { margin-top: 8px; }
+#loja dl {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 26px 0;
+  padding: 16px 0;
+  border-block: 1px solid var(--linha);
+  font-size: .9375rem;
+}
+#loja dt { margin-bottom: 4px; font-size: .72rem; text-transform: uppercase; letter-spacing: .07em; }
+#loja fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; min-width: 0; }
+#loja legend { margin-bottom: 6px; font-weight: 600; }
+#loja label { display: flex; align-items: center; gap: 9px; min-height: 38px; cursor: pointer; font-size: .9375rem; }
+#loja input { width: 18px; height: 18px; accent-color: var(--laranja); cursor: pointer; flex-shrink: 0; }
+#loja .loja-acoes { display: flex; margin-top: 28px; gap: 10px; }
+#loja .loja-acoes .loja-principal { justify-content: space-between; }
+#loja .loja-acoes span { white-space: nowrap; }
+
+#loja .loja-lista { list-style: none; margin-top: 16px; border-bottom: 1px solid var(--linha); }
+#loja .loja-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px 22px;
+  padding: 14px 0;
+  border-top: 1px solid var(--linha);
+}
+#loja .loja-item .pacote { width: 62px; }
+#loja[data-etapa="sacola"] .loja-item .pacote { grid-row: span 2; }
+#loja h3 { font-size: 32px; }
+#loja .loja-detalhes p { margin-top: 6px; font-size: .875rem; }
+#loja .loja-editar { grid-column: 2 / -1; display: flex; align-items: center; justify-content: space-between; }
+#loja .loja-editar .loja-link { margin: 0; }
+#loja .loja-total { display: flex; justify-content: space-between; margin: 20px 0 26px; font-size: 1.2rem; }
+#loja .loja-aviso { margin-bottom: 24px; font-size: .875rem; }
+#loja h2 + p:not(.loja-notas) { margin: 20px 0 28px; }
+
+@media (min-height: 680px) {
+  #loja .loja-conteudo:has(.loja-lista) { display: flex; flex-direction: column; }
+  #loja .loja-lista { overflow-y: auto; overscroll-behavior: contain; min-height: 150px; }
+  #loja .loja-lista .loja-link { margin-right: 4px; }
+}
+@media (hover: hover) {
+  #loja :where(button:enabled):hover { color: var(--laranja); }
+  #loja .loja-principal:hover { background: var(--laranja); color: var(--papel); }
+}
+@media (max-width: 760px) {
+  #loja { --respiro: 24px; }
+  #loja .loja-conteudo { max-height: calc(100dvh - 24px); }
+  #loja .loja-fechar { top: 5px; right: 5px; }
+  #loja[data-etapa="lote"] { width: min(470px, 94vw); }
+  #loja[data-etapa="lote"] .loja-conteudo { display: block; }
+  #loja .loja-foto { padding: 24px 0; }
+  #loja .loja-foto .pacote { width: clamp(84px, 15dvh, 148px); }
+  #loja .loja-legenda { margin-bottom: 4px; }
+  #loja .loja-notas { margin-top: 4px; font-size: .9375rem; }
+  #loja dl { margin: 18px 0; padding: 12px 0; font-size: .875rem; }
+  #loja .loja-item { gap: 8px 14px; }
+  #loja .loja-item .pacote { width: 50px; }
+  #loja .loja-acoes { margin-top: 18px; }
+}
+@media (max-width: 460px) {
+  #loja { --respiro: 20px; }
+  #loja .loja-conteudo:not(:has(.loja-ficha)) { padding-top: 40px; }
+  #loja .loja-quantidade button { min-width: 34px; }
+  #loja output { min-width: 22px; }
+  #loja .loja-acoes .loja-principal { flex-direction: column; gap: 0; justify-content: center; padding: 8px; }
+  #loja .loja-acoes span { font-size: .875rem; font-weight: 400; }
+  #loja h3 { font-size: 28px; }
+  #loja .loja-item strong, #loja label { font-size: .875rem; }
+}
+@media (max-width: 360px) {
+  #loja { --respiro: 16px; }
+  #loja .loja-item { gap: 8px; }
+  #loja .loja-item .pacote { width: 40px; }
+  #loja label { gap: 6px; font-size: .8125rem; }
+  #loja dl { font-size: .8125rem; }
+  #loja .loja-acoes .loja-principal { font-size: .875rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #loja[open] { animation: loja-entrar .36s var(--ease); }
+  #loja[open]::backdrop { animation: loja-aparecer .25s ease; }
+  #loja .loja-conteudo { animation: loja-aparecer .24s ease; }
+  #loja .loja-foto .pacote { animation: loja-entrar .55s var(--ease); }
+  #loja button { transition: color .2s, background-color .2s; }
+}
+@keyframes loja-entrar { from { opacity: 0; transform: translateY(14px); } }
+@keyframes loja-aparecer { from { opacity: 0; } }

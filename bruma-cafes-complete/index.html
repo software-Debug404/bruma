@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bruma Cafés · Complete Experience</title>
+  <meta name="description" content="Conheça três cafés das montanhas de Minas. Explore cada origem, escolha o seu lote e prepare uma receita na medida.">
+  <meta name="theme-color" content="#f6f1e3">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" type="image/svg+xml" href="assets/sol.svg">
+  <link rel="stylesheet" href="bruma.css">
+  <link rel="stylesheet" href="loja.css">
+  <link rel="stylesheet" href="preparo.css">
+  <script defer src="bruma.js"></script>
+  <script defer src="preparo.js"></script>
+  <script defer src="loja.js"></script>
+</head>
+<body>
+<svg class="simbolos" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="morro" viewBox="0 0 64 52"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M2 22q11-3 28 6t32 2M2 28q10-3 28 6t32 2M2 34q9-3 28 6t32 2M3 40q9-2 26 6l7 3M34 25q13-12 28-10M41 28q10-8 21-7M50 30q5-3 12-3"/><circle cx="31" cy="13" r="9.4" stroke="none" fill="currentColor"/></g></symbol>
+  <symbol id="flecha" viewBox="0 0 28 24"><path d="M2 12h23m-8-8 8 8-8 8"/></symbol>
+  <symbol id="sacola" viewBox="0 0 24 24"><path d="M5 7h14l1.5 14h-17L5 7Z"/><path d="M9 9V5.5a3 3 0 0 1 6 0V9"/></symbol>
+  <symbol id="icone-mais" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+  <symbol id="fechar" viewBox="0 0 24 24"><path d="m3 3 18 18M3 21 21 3"/></symbol>
+  <symbol id="estrela" viewBox="0 0 24 24"><path d="M12 1v22M2 6l20 12M2 18 22 6"/></symbol>
+  <symbol id="grao" viewBox="0 0 24 24"><g transform="rotate(34 12 12)"><ellipse cx="12" cy="12" rx="8" ry="10.5"/><path d="M12 1.5c-6 7 5.7 12.5 0 21"/></g></symbol>
+</svg>
+<a class="atalho" href="#cafes">Pular para os cafés</a>
+<header class="topo">
+  <a href="#inicio" class="simbolo" aria-label="Bruma Cafés Especiais, início"><svg class="ico " aria-hidden="true"><use href="#morro"/></svg> <span>Cafés<br>Especiais</span></a>
+  <nav aria-label="Principal"><a href="#cafes">Nossos cafés</a><a href="#origem">A Bruma</a><a href="#guia">Guia de preparo</a></nav>
+  <div class="acoes">
+    <button data-sacola class="ver-sacola js"><svg class="ico " aria-hidden="true"><use href="#sacola"/></svg> <span>Sacola (<span data-contagem>0</span>)</span></button>
+    <button class="nav-btn js" aria-controls="navegacao" aria-label="Abrir menu" aria-expanded="false"><svg class="ico " aria-hidden="true"><use href="#menu"/></svg></button>
+  </div>
+</header>
+<dialog id="navegacao" aria-label="Menu">
+ <button class="fecha" aria-label="Fechar menu"><svg class="ico " aria-hidden="true"><use href="#fechar"/></svg></button>
+ <nav aria-label="Menu compacto"><a href="#cafes">Nossos cafés</a><a href="#origem">A Bruma</a><a href="#guia">Guia de preparo</a></nav>
+</dialog>
+<main>
+ <div class="mostruario">
+  <section id="inicio" class="capa" aria-roledescription="carrossel" aria-label="Cafés de Minas Gerais" data-cena="0">
+   <div class="cenario" aria-hidden="true">
+    <img class="mundo atual" src="assets/vale-mantiqueira.webp" width="1672" height="941" alt="" fetchpriority="high" draggable="false">
+    <img class="mundo" src="assets/vale-caparao.webp" width="1672" height="941" alt="" fetchpriority="low" draggable="false">
+    <img class="mundo" src="assets/vale-cerrado.webp" width="1672" height="941" alt="" fetchpriority="low" draggable="false">
+   </div>
+   <h1 class="nome" aria-label="Bruma"><span aria-hidden="true">Bruma</span></h1>
+   <div id="partida" aria-hidden="true"></div>
+   <div class="navegar js">
+    <button data-anterior aria-label="Café anterior"><svg class="ico tras" aria-hidden="true"><use href="#flecha"/></svg></button>
+    <button data-proximo aria-label="Próximo café"><svg class="ico " aria-hidden="true"><use href="#flecha"/></svg></button>
+   </div>
+   <div class="rotulo" aria-live="polite" aria-atomic="true">
+    <div class="lote-legenda">
+      <p class="miudo"><span id="lote">Lote 01</span> <i></i> <span id="altitude">1.250 m</span></p>
+      <h2 id="cafe">Mantiqueira</h2>
+      <p id="sabor">Chocolate ao leite, caramelo e laranja</p>
+    </div>
+    <div class="lote-preco">
+      <p id="torra">Torra média <span>·</span> 250 g</p>
+      <button id="escolher" class="botao claro js" data-comprar="mantiqueira">Comprar <span id="preco">R$ 58,00</span><svg class="ico diagonal" aria-hidden="true"><use href="#flecha"/></svg></button>
+    </div>
+   </div>
+   <a class="descer" href="#cafes" aria-label="Ver todos os lotes"><svg class="ico baixo" aria-hidden="true"><use href="#flecha"/></svg></a>
+  </section>
+  <div class="trajeto" aria-hidden="true">
+   <div class="viajante"><div class="pacote atual"><img src="assets/mantiqueira.webp" data-grao="mantiqueira" width="1122" height="1402" alt="" draggable="false"></div>
+    <div class="pacote"><img src="assets/caparao.webp" data-grao="caparao" width="1122" height="1402" alt="" draggable="false"></div>
+    <div class="pacote"><img src="assets/cerrado.webp" data-grao="cerrado" width="1122" height="1402" alt="" draggable="false"></div></div>
+  </div>
+  <section id="cafes" class="colecao secao" aria-labelledby="titulo-cafes" tabindex="-1">
+   <div class="cabeca">
+    <div><p class="miudo"><svg class="ico " aria-hidden="true"><use href="#morro"/></svg> Seleção da casa</p><h2 id="titulo-cafes">Os <em>cafés.</em></h2></div>
+    <button class="link js" id="perfil"><svg class="ico " aria-hidden="true"><use href="#grao"/></svg> Escolha pelo sabor <svg class="ico diagonal" aria-hidden="true"><use href="#flecha"/></svg></button>
+   </div>
+   <div class="lotes">
+   <article class="lote" data-lote="mantiqueira">
+    <div class="foto">
+      <span class="disc"></span>
+      <div class="pacote"><img src="assets/mantiqueira.webp" data-grao="mantiqueira" width="1122" height="1402" alt="" draggable="false"></div>
+      <span class="numeral">01</span>
+      <span class="sinal js"><svg class="ico " aria-hidden="true"><use href="#icone-mais"/></svg></span>
+    </div>
+    <div class="produto"><h3><button data-comprar="mantiqueira">Mantiqueira</button></h3><b>R$ 58,00</b></div>
+    <p>Chocolate ao leite, caramelo e laranja</p>
+    <small>Torra média &nbsp; · &nbsp; 1.250 m &nbsp; · &nbsp; Catuaí Amarelo</small>
+   </article>
+   <article class="lote" data-lote="caparao">
+    <div class="foto">
+      <span class="disc"></span>
+      <div class="pacote"><img src="assets/caparao.webp" data-grao="caparao" width="1122" height="1402" alt="" draggable="false"></div>
+      <span class="numeral">02</span>
+      <span class="sinal js"><svg class="ico " aria-hidden="true"><use href="#icone-mais"/></svg></span>
+    </div>
+    <div class="produto"><h3><button data-comprar="caparao">Caparaó</button></h3><b>R$ 72,00</b></div>
+    <p>Morango, mel e jasmim</p>
+    <small>Torra clara &nbsp; · &nbsp; 1.400 m &nbsp; · &nbsp; Catucaí</small>
+   </article>
+   <article class="lote" data-lote="cerrado">
+    <div class="foto">
+      <span class="disc"></span>
+      <div class="pacote"><img src="assets/cerrado.webp" data-grao="cerrado" width="1122" height="1402" alt="" draggable="false"></div>
+      <span class="numeral">03</span>
+      <span class="sinal js"><svg class="ico " aria-hidden="true"><use href="#icone-mais"/></svg></span>
+    </div>
+    <div class="produto"><h3><button data-comprar="cerrado">Cerrado</button></h3><b>R$ 54,00</b></div>
+    <p>Cacau, castanha e rapadura</p>
+    <small>Torra média-escura &nbsp; · &nbsp; 1.100 m &nbsp; · &nbsp; Mundo Novo</small>
+   </article>
+   </div>
+  </section>
+ </div>
+  <section class="historia" id="origem" aria-labelledby="titulo-origem">
+   <div class="secao historia-dentro">
+    <div class="historia-texto">
+     <p class="miudo"><svg class="ico " aria-hidden="true"><use href="#morro"/></svg> A Bruma</p>
+     <h2 id="titulo-origem">Antes do sol,<br><em>a bruma.</em></h2>
+     <div class="capitulos">
+     <div class="passagem">
+       <h3><button aria-expanded="true" aria-controls="texto-0"><small>01</small>A serra<svg class="ico " aria-hidden="true"><use href="#icone-mais"/></svg></button></h3>
+       <div class="resposta" id="texto-0"><div><p>Nosso nome vem da névoa que se deita sobre os cafezais de Minas Gerais. Na Mantiqueira, as primeiras luzes desenham as mesmas curvas que levamos para a embalagem.</p></div></div>
+      </div>
+      <div class="passagem">
+       <h3><button aria-expanded="true" aria-controls="texto-1"><small>02</small>A colheita<svg class="ico " aria-hidden="true"><use href="#icone-mais"/></svg></button></h3>
+       <div class="resposta" id="texto-1"><div><p>O café começa como uma pequena fruta. Entre as folhas, procuramos as cerejas maduras. É ali que começa a doçura que você encontra na xícara.</p></div></div>
+      </div>
+      <div class="passagem">
+       <h3><button aria-expanded="true" aria-controls="texto-2"><small>03</small>A torra<svg class="ico " aria-hidden="true"><use href="#icone-mais"/></svg></button></h3>
+       <div class="resposta" id="texto-2"><div><p>Provamos cada lote separadamente. No Mantiqueira, buscamos o encontro do caramelo com a laranja. O Caparaó sai mais cedo da torra para preservar o aroma de jasmim.</p></div></div>
+      </div>
+     </div>
+    </div>
+    <div class="janela">
+     <div class="portal">
+      <img src="assets/fazenda.webp" alt="Encostas dos cafezais ao nascer do sol" class="visivel" loading="lazy">
+      <img src="assets/colheita.webp" alt="Colheita manual de cerejas maduras" loading="lazy">
+      <img src="assets/torra.webp" alt="Grãos torrados caindo na bandeja de resfriamento" loading="lazy">
+     </div>
+     <svg class="selo" aria-hidden="true" viewBox="0 0 150 150">
+      <defs><path id="arco" d="M75 75m-52 0a52 52 0 1 1 104 0a52 52 0 1 1 -104 0"/></defs>
+      <circle cx="75" cy="75" r="74" fill="#f3c37b"/>
+      <text><textPath href="#arco" textLength="326">TORREFAÇÃO ARTESANAL · MINAS GERAIS · </textPath></text>
+      <use href="#morro" x="42" y="49" width="66" height="52"/>
+     </svg>
+    </div>
+   </div>
+  </section>
+  <section id="guia" aria-labelledby="titulo-guia" data-receita="coado">
+  <div class="guia-miolo">
+    <header class="guia-titulo">
+      <p>Guia de preparo</p>
+      <h2 id="titulo-guia">Seu <em>ritual.</em></h2>
+    </header>
+    <svg class="guia-estampa" aria-hidden="true" viewBox="0 0 580 600" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <defs>
+        <pattern id="guia-sombra" width="5" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(31)">
+          <path d="M1 -1V8M3 0v5" stroke-width="1.4"/>
+        </pattern>
+        <pattern id="guia-hachura" width="4" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <path d="M2 -1V11" stroke-width=".95"/>
+        </pattern>
+        <pattern id="guia-vidro" width="4" height="23" patternUnits="userSpaceOnUse">
+          <path d="M1 -1V24M3 2v15" stroke-width=".85"/>
+        </pattern>
+        <pattern id="guia-luz" width="8" height="4" patternUnits="userSpaceOnUse">
+          <path d="M0 2H8" stroke="var(--papel)" stroke-width="1.2"/>
+        </pattern>
+        <pattern id="guia-nuvem" width="11" height="4" patternUnits="userSpaceOnUse">
+          <path d="M0 1H11" stroke-width=".85"/>
+        </pattern>
+        <clipPath id="guia-arco"><path d="M64 502V250a226 226 0 1 1 452 0V502Z"/></clipPath>
+        <clipPath id="guia-jarra"><path d="M186 339Q195 368 146 458C101 548 198 534 262 537S421 548 384 462Q338 355 345 339Z"/></clipPath>
+        <clipPath id="guia-cilindro"><path d="M163 235V515Q164 538 266 538T370 515V235Z"/></clipPath>
+        <g id="guia-grao">
+          <ellipse rx="21" ry="13.5" fill="currentColor" stroke="var(--papel)" stroke-width="2"/>
+          <path d="M-18 -1Q-9 -6 -2 -2T17 1Q9 8 -2 2T-18 0M-13 -6Q-3 -13 8 -9L-3 -8Z" stroke="none" fill="var(--papel)"/>
+          <path d="M-13 4Q-6 9 4 9M-11 7l4 2M12 -6l4 4" stroke="var(--papel)" stroke-width=".8"/>
+        </g>
+        <g id="guia-folha">
+          <path fill="currentColor" stroke="var(--papel)" stroke-width="1.7" d="M0 0C7 -38 20 -27 28 -34S47 -34 57 -34C70 -36 82 -19 110 -20Q94 -12 85 -2C81 5 76 2 71 6S58 9 51 12S17 13 0 0Z"/>
+          <path stroke="var(--papel)" stroke-width="1.4" d="M3 -1Q28 -18 97 -19M16 -7Q18 -19 28 -28M28 -10Q35 -27 41 -30M42 -14Q48 -24 57 -29M58 -16Q62 -24 72 -25M13 -4Q24 4 43 8M25 -8Q41 1 58 6M40 -12Q58 -2 73 0M59 -15Q74 -8 83 -8M75 -17L87 -13"/>
+          <path stroke="none" fill="url(#guia-luz)" d="M10 -13Q26 -36 66 -30Q31 -21 10 -13M50 -3L72 3L63 6Z"/>
+        </g>
+        <g id="guia-cereja">
+          <ellipse rx="11" ry="12.5" fill="var(--laranja)" stroke="var(--papel)" stroke-width="1.7"/>
+          <path fill="currentColor" stroke="none" d="M8 -7Q6 11 -8 6C-2 15 15 10 8 -7"/>
+          <path stroke="var(--papel)" stroke-width="2" d="M-6 -1Q-5 -6 -2 -7"/>
+        </g>
+        <g id="guia-cafe">
+          <path d="M114 0H420V224H114Z" fill="#712f1b" stroke="none"/>
+          <path d="M115 0H260Q172 24 213 96T360 175H120Z" fill="var(--laranja)" stroke="none"/>
+          <path fill="url(#guia-sombra)" d="M115 0H420V224H115Z"/>
+          <path fill="currentColor" d="M314 0Q263 59 314 108T335 199H413V0Z"/>
+          <ellipse cx="266" rx="144" ry="12" stroke-width="3" fill="var(--laranja)"/>
+          <path stroke="var(--papel)" stroke-width="2" d="M145 0Q216 13 312 7M219 -4Q239 -8 287 -6M325 4l14 -1"/>
+        </g>
+      </defs>
+      <!-- A janela e a lavoura permanecem no lugar ao mudar de método. -->
+      <g clip-path="url(#guia-arco)" stroke-width="1.5">
+        <circle cx="390" cy="158" r="72" stroke="none" fill="var(--laranja)"/>
+        <circle cx="390" cy="158" r="72" stroke="none" fill="url(#guia-luz)" opacity=".27"/>
+        <path stroke="none" fill="url(#guia-nuvem)" d="M39 178Q124 179 138 162Q154 149 183 159Q192 132 217 151C243 154 237 164 279 169L315 171L182 174ZM270 120Q316 119 343 108Q355 96 375 109Q379 104 387 111L422 112Z"/>
+        <path d="M111 183L202 181M165 142h39M185 137h14M285 125L361 121M491 167H446M422 171h25" stroke-width="1"/>
+        <path d="M212 94Q225 92 229 100Q229 92 243 88Q235 88 229 95Q222 90 212 94M269 79Q276 79 281 84Q285 79 292 78Q283 78 281 81Q277 78 269 79" fill="currentColor"/>
+        <path fill="var(--papel)" d="M40 269L130 226L173 235L245 192L272 203L287 200L307 206L376 168L401 183L412 182L475 213L542 189V540H40Z"/>
+        <path fill="url(#guia-hachura)" d="M83 267L128 226L170 236L210 270M287 222L376 168L372 190L357 194L355 201L326 224ZM396 197L433 209L463 224L425 217Z"/>
+        <path d="M331 220L383 183L373 203L394 195L427 217M82 266L131 235M348 226L379 207M390 180L409 191L423 192" stroke-width="1"/>
+        <path fill="var(--papel)" d="M49 206L83 217L112 211L174 247L210 258L290 302L359 263L373 266L428 235L446 231L503 188L539 206V533H42Z"/>
+        <path fill="url(#guia-sombra)" d="M44 211L87 221L111 212L168 247L318 318L181 366L39 350ZM296 310L372 267L384 267L502 190L481 231L452 244L451 261L530 234V325Z"/>
+        <path fill="url(#guia-hachura)" d="M387 283L503 197L510 199L538 229L523 290L456 324Z"/>
+        <path fill="currentColor" d="M47 260L102 280L133 277L198 303L256 324L324 309L388 307L408 297L485 275L529 253V379H48Z"/>
+        <path fill="url(#guia-luz)" stroke="none" d="M47 260L102 280L133 277L198 303L256 324L324 309L388 307L408 297L485 275L529 253V315L479 302L415 355L223 378L100 306L66 295Z"/>
+        <path fill="currentColor" d="M40 303Q93 298 107 310Q111 299 125 307Q117 295 129 296Q140 282 150 303Q168 299 169 319L265 357L359 316L396 331Q392 319 407 322Q404 311 415 311Q419 305 429 311Q439 321 448 304Q460 294 462 307L540 281V487H45Z"/>
+        <g stroke="var(--papel)">
+          <path d="M30 318Q126 310 197 355M40 345Q124 341 183 376M31 391Q115 365 197 416M35 458Q118 390 180 437M376 353Q490 321 540 329M356 384Q449 353 528 360M367 416Q454 380 549 403M391 435Q487 417 532 463" stroke-width="4"/>
+          <path d="M25 327Q126 318 197 363M43 335Q136 329 191 372M41 356Q124 351 183 386M40 367Q113 356 169 391M31 398Q115 372 197 423M45 411Q124 376 174 424M380 362Q490 330 540 338M380 368Q490 335 540 345M356 394Q449 363 528 370M366 399Q449 371 528 377M367 426Q454 390 549 413"/>
+        </g>
+        <path fill="var(--papel)" d="M40 453H553V510H40Z"/>
+        <path d="M43 460H231M344 460H479M75 471H125M358 475H535M474 480H548M52 491H212"/>
+      </g>
+      <path stroke-width="2.5" d="M64 502V250a226 226 0 1 1 452 0V502"/>
+      <path d="M56 452V250a234 234 0 1 1 468 0V452M35 502H553M19 508H210M392 508H532M488 517H520M108 524H443M45 543H198M306 542H509M113 556H292M213 563H340"/>
+      <ellipse cx="275" cy="532" rx="186" ry="18" fill="url(#guia-nuvem)" stroke="none"/>
+      <ellipse cx="279" cy="534" rx="132" ry="10" fill="currentColor"/>
+      <g class="guia-coado" stroke-width="3">
+        <!-- Alça, vidro, café e reflexos do coado -->
+        <path stroke="var(--papel)" stroke-width="7" fill="currentColor" d="M326 337C455 298 501 412 378 466L367 440C457 397 428 346 339 362Z"/>
+        <path fill="currentColor" d="M326 337C455 298 501 412 378 466L367 440C457 397 428 346 339 362Z"/>
+        <path stroke="var(--papel)" stroke-width="2" d="M352 341Q429 322 441 377M432 407Q416 434 386 446"/>
+        <path fill="var(--papel)" d="M137 323Q165 338 175 353C185 370 157 411 132 471Q108 534 181 539Q256 546 359 539Q423 529 394 461Q348 355 356 322Z"/>
+        <path d="M153 331Q193 347 181 377T139 476Q123 523 185 532M342 332Q334 367 365 431M188 406L167 455" stroke-width="1.6"/>
+        <path fill="url(#guia-vidro)" stroke="none" d="M312 330H350Q349 377 387 461L363 481Q310 368 312 330M162 433L192 372L202 389L179 443Z"/>
+        <g clip-path="url(#guia-jarra)">
+          <use href="#guia-cafe" class="guia-liquido"/>
+        </g>
+        <path stroke="var(--papel)" stroke-width="8" d="M194 399L158 477Q147 504 176 518M346 399L371 467"/>
+        <path stroke="var(--papel)" stroke-width="2" d="M205 402L166 480M202 436L187 467M329 419L351 469M321 434L332 459M179 527Q197 534 283 532M310 531Q388 534 394 501"/>
+        <path stroke-width="2" d="M203 399h24M202 421h12M202 442h25"/>
+        <path stroke="var(--papel)" stroke-width="2" d="M202 464h12M202 486h25M202 508h12"/>
+        <!-- Filtro de cerâmica com nervuras radiais -->
+        <path fill="currentColor" d="M134 314Q249 302 382 315V326Q265 349 134 325Z"/>
+        <path fill="var(--papel)" d="M134 315Q243 306 383 315Q265 336 134 315Z"/>
+        <path fill="var(--papel)" d="M353 212C416 172 441 219 414 248Q400 268 321 279L327 264Q424 243 406 218Q397 205 342 230Z"/>
+        <path fill="currentColor" stroke="none" d="M337 260Q395 250 406 231L405 242L382 252Q410 249 422 222Q419 256 363 268L323 280Z"/>
+        <path fill="var(--papel)" d="M125 189L213 312Q263 322 311 312L397 189Z"/>
+        <path fill="url(#guia-sombra)" stroke="none" d="M254 198L270 314H312L394 192Z"/>
+        <path fill="currentColor" d="M332 195L294 310L310 312L397 188Z"/>
+        <path stroke-width="2" d="M139 193L222 311L158 197M178 198L231 310L196 197M219 199L242 312L235 200M258 204V312L269 200"/>
+        <path stroke="var(--papel)" stroke-width="5" d="M286 204L274 311M313 201L284 311M344 199L296 310M372 197L310 305"/>
+        <path stroke-width="2" d="M298 201L277 310M325 204L287 311M148 213Q250 227 378 213M203 300Q239 311 319 301"/>
+        <ellipse cx="261" cy="188" rx="138" ry="14" fill="var(--papel)"/>
+        <ellipse cx="261" cy="188" rx="126" ry="9" fill="currentColor" stroke="none"/>
+        <path stroke="var(--papel)" stroke-width="1.5" d="M165 189Q231 181 289 185M297 185L313 186"/>
+      </g>
+      <g class="guia-prensa" stroke-width="3">
+        <!-- Prensa e êmbolo -->
+        <path d="M367 257Q466 245 460 307L437 412Q433 445 369 454L368 425Q409 425 411 404L430 309Q433 283 367 288Z" stroke="var(--papel)" stroke-width="7" fill="currentColor"/>
+        <path d="M367 257Q466 245 460 307L437 412Q433 445 369 454L368 425Q409 425 411 404L430 309Q433 283 367 288Z" fill="currentColor"/>
+        <path d="M377 266Q455 255 450 305L438 358M430 392L426 414Q424 433 404 436" stroke="var(--papel)" stroke-width="2"/>
+        <path fill="var(--papel)" d="M118 224Q142 243 154 266V514Q150 545 267 544T379 515V222Z"/>
+        <path fill="url(#guia-vidro)" stroke="none" d="M161 248H195V514H161ZM296 231H374V519H296Z"/>
+        <path d="M261 144H271V457H261Z" fill="url(#guia-vidro)"/>
+        <g clip-path="url(#guia-cilindro)">
+          <use href="#guia-cafe" class="guia-liquido"/>
+        </g>
+        <path d="M185 241V507M319 247V512" stroke="var(--papel)" stroke-width="11"/>
+        <path d="M201 244V469M337 245V504M344 256V396M206 304V369" stroke="var(--papel)" stroke-width="2"/>
+        <path d="M164 261V479M366 261V490" stroke-width="1.4"/>
+        <path fill="currentColor" d="M150 253Q261 277 382 253V282Q249 307 150 282ZM150 487Q257 509 382 487V515Q263 545 150 515Z"/>
+        <path stroke="var(--papel)" stroke-width="2" d="M155 258Q258 281 346 264M157 491Q251 513 362 497M162 277Q192 285 214 284M162 511Q191 518 215 519M346 280L373 275M346 517L374 510"/>
+        <path fill="currentColor" d="M156 274L171 276V534H156ZM362 276L377 274V534H362ZM260 283H272V544H260Z"/>
+        <path d="M162 283V484M368 283V484M264 288V494" stroke="var(--papel)" stroke-width="2"/>
+        <ellipse cx="267" cy="139" rx="24" ry="18" fill="currentColor"/>
+        <path stroke="var(--papel)" d="M248 138Q250 129 260 128"/>
+        <path fill="currentColor" d="M116 223Q169 206 386 217V228Q279 250 116 223Z"/>
+        <path fill="var(--papel)" d="M148 221Q158 175 267 176Q374 175 386 221Q267 239 148 221Z"/>
+        <path fill="url(#guia-sombra)" d="M233 178Q270 187 278 227L386 221Q367 171 233 178Z"/>
+        <path fill="currentColor" d="M279 178Q311 194 313 225L382 221Q372 185 279 178Z"/>
+        <path stroke="var(--papel)" stroke-width="2" d="M316 187Q340 200 343 221M325 189Q348 201 351 219M317 221L381 216"/>
+        <path d="M166 212Q176 193 220 188M194 205L203 198M164 217Q207 223 292 221" stroke-width="1.8"/>
+      </g>
+      <g class="guia-vapor" stroke-width="2">
+        <path d="M246 161C227 138 265 128 246 108M270 164C257 148 291 131 272 101M293 163C285 152 310 133 300 122"/>
+      </g>
+      <use href="#guia-grao" transform="translate(93 529) rotate(-23)"/>
+      <use href="#guia-grao" transform="translate(129 540) rotate(31) scale(.85)"/>
+      <use href="#guia-grao" transform="translate(152 561) rotate(-7) scale(.76)"/>
+      <g>
+        <path stroke-width="4" d="M376 558Q467 535 544 408"/>
+        <use href="#guia-folha" transform="translate(478 489) rotate(-65) scale(.75)"/>
+        <use href="#guia-folha" transform="translate(497 470) rotate(-16) scale(.7)"/>
+        <use href="#guia-folha" transform="translate(437 524) rotate(-71) scale(.9)"/>
+        <use href="#guia-folha" transform="translate(451 513) rotate(14) scale(1 .96)"/>
+        <use href="#guia-folha" transform="translate(416 544) rotate(31) scale(.94)"/>
+        <use href="#guia-cereja" x="495" y="466"/>
+        <use href="#guia-cereja" x="508" y="470"/>
+        <use href="#guia-cereja" x="464" y="487"/>
+        <use href="#guia-cereja" x="481" y="495"/>
+        <use href="#guia-cereja" x="438" y="527"/>
+        <use href="#guia-cereja" x="456" y="528"/>
+        <use href="#guia-cereja" x="447" y="542"/>
+      </g>
+    </svg>
+    <div class="guia-controles">
+      <div class="guia-metodos" role="group" aria-label="Método de preparo">
+        <button type="button" data-metodo="coado" aria-pressed="true">Coado</button>
+        <button type="button" data-metodo="prensa" aria-pressed="false">Prensa francesa</button>
+      </div>
+      <div class="guia-porcoes">
+        <span>Porções de 150 ml</span>
+        <div role="group" aria-label="Quantidade de porções">
+          <button type="button" id="menos" aria-label="Diminuir porções"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M2 9H16"/></svg></button>
+          <span aria-live="polite" id="numero">2</span>
+          <button type="button" id="mais" aria-label="Aumentar porções"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M2 9H16M9 2V16"/></svg></button>
+        </div>
+      </div>
+      <dl class="guia-medidas" aria-live="polite" aria-atomic="true">
+        <div><dt>Café</dt><dd id="gramas">20 g</dd></div>
+        <div><dt>Água</dt><dd id="agua">300 ml</dd></div>
+        <div><dt>Moagem</dt><dd id="textura">Média</dd></div>
+      </dl>
+      <p class="instrucao">Molhe o filtro de papel e descarte a água. Coloque o café e umedeça todo o pó com <span>60 ml</span> de água quente. Espere 30 segundos e despeje o restante aos poucos, em círculos.</p>
+      <div class="guia-tempo">
+        <button type="button" id="cronometro">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="8.4"/><path d="M12 9v4.5l2.5 2M9.5 2H14.5M12 2V5M18 7l2-2"/></svg>
+          <span>Iniciar preparo</span><time datetime="PT180S">03:00</time>
+        </button>
+        <button type="button" id="zerar" hidden>Reiniciar</button>
+      </div>
+      <p role="status" id="aviso-tempo"></p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="rodape">
+ <div class="rodape-miolo">
+  <a href="#inicio" class="assinatura" aria-label="Bruma, início"><svg class="ico " aria-hidden="true"><use href="#morro"/></svg>Bruma</a>
+  <nav aria-label="Rodapé"><a href="#cafes">Nossos cafés</a><a href="#origem">A Bruma</a><a href="#guia">Guia de preparo</a></nav>
+  <a class="voltar" href="#inicio" aria-label="Voltar ao início"><svg class="ico " aria-hidden="true"><use href="#flecha"/></svg></a>
+ </div>
+ <p><span>Bruma Cafés Especiais &nbsp; · &nbsp; Minas Gerais</span><span>Projeto conceitual. Compras simuladas.</span></p>
+</footer>
+<dialog id="perfis" aria-labelledby="titulo-perfis">
+ <button class="fecha" aria-label="Fechar guia de sabores"><svg class="ico " aria-hidden="true"><use href="#fechar"/></svg></button>
+ <p class="miudo"><svg class="ico " aria-hidden="true"><use href="#grao"/></svg> Guia de sabores</p>
+ <h2 id="titulo-perfis">Qual é a sua <em>xícara?</em></h2>
+ <button class="opcao" data-comprar="mantiqueira"><span>Macia e doce<small>Chocolate ao leite, caramelo e laranja</small></span><svg class="ico diagonal" aria-hidden="true"><use href="#flecha"/></svg></button>
+ <button class="opcao" data-comprar="caparao"><span>Frutada e floral<small>Morango, mel e jasmim</small></span><svg class="ico diagonal" aria-hidden="true"><use href="#flecha"/></svg></button>
+ <button class="opcao" data-comprar="cerrado"><span>Intensa e encorpada<small>Cacau, castanha e rapadura</small></span><svg class="ico diagonal" aria-hidden="true"><use href="#flecha"/></svg></button>
+</dialog>
+<dialog id="loja"></dialog>
+</body>
+</html>

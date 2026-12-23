@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141412">
+<title>Bruma · Estudo de movimento</title>
+<style>
+@font-face{font-family:DM;src:url("@dm-sans@");font-weight:400 700}
+@font-face{font-family:Fraunces;src:url("@fraunces@");font-weight:600}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--luz:#efbb8a;--fraco:#b7b3ab;--fio:#ffffff24;--margem:clamp(20px,3vw,82px)}
+body{margin:0;background:#141412;color:#faf5eb;font:500 14px/1.35 DM,sans-serif;-webkit-font-smoothing:antialiased}
+main{width:min(100%,2450px);padding:0 var(--margem);margin:auto;min-height:100svh;display:flex;flex-direction:column}
+h1,h2,p{margin:0}
+button{font:inherit;color:inherit;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid var(--luz);outline-offset:3px}
+button:disabled{opacity:.55;cursor:progress}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;flex:none}
+header,header h1,header p,.rotulo,h2,.ampliar,nav,nav button,nav p{display:flex;align-items:center}
+header{padding:22px 0;border-bottom:1px solid var(--fio);gap:20px}
+h1{font:600 32px/1 Fraunces,serif;letter-spacing:-.055em;gap:9px}
+h1 svg{width:38px;height:30px}
+header p{border-left:1px solid var(--fio);height:19px;padding-left:20px;color:var(--fraco)}
+.sala{margin:auto 0;padding:24px 0 38px}
+.painel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,1.7vw,40px)}
+.rotulo{justify-content:space-between;min-height:48px}
+h2{font-weight:500;font-size:17px;gap:13px;letter-spacing:-.02em}
+h2 span{font-size:11px;color:var(--luz);font-weight:600;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.ampliar{height:42px;color:var(--fraco);font-size:13px;gap:8px}
+.ampliar svg{width:15px;height:15px}
+.tela{position:relative;overflow:hidden;aspect-ratio:1280/880;background:#241c16;box-shadow:0 14px 32px #0002}
+iframe{position:absolute;inset:0;display:block;transform-origin:0 0;width:1280px;height:880px;border:none}
+nav{margin:clamp(24px,4.5vh,52px) auto 0;justify-content:center;gap:4px;flex-wrap:wrap}
+nav p{color:var(--fraco);margin-right:16px;gap:8px;font-size:13px}
+nav p svg{color:var(--luz)}
+nav button{min-height:48px;justify-content:center;gap:8px;padding:0 clamp(11px,1.1vw,20px);border-radius:6px}
+nav button:nth-of-type(2){background:#ffffff0c}
+nav button:first-of-type{background:#f8efdf;color:#221d17;font-weight:600}
+nav button:nth-of-type(3){margin-left:12px;position:relative}
+nav button:nth-of-type(3)::before{content:"";position:absolute;left:-8px;top:11px;bottom:11px;border-left:1px solid var(--fio)}
+@media(hover:hover){
+ .ampliar:hover{color:var(--luz)}
+ nav button:hover,nav button:nth-of-type(2):hover{background:#ffffff18}
+ nav button:first-of-type:hover{background:var(--luz)}
+}
+@media(prefers-reduced-motion:no-preference){
+ button{transition:background .2s,color .2s,opacity .2s}
+ nav button svg{transition:transform .3s}
+ nav button:first-of-type:hover svg{transform:rotate(-40deg)}
+ nav button:nth-of-type(2):hover svg{transform:translateX(3px)}
+}
+@media(min-width:1150px){nav button{font-size:15px}}
+@media(min-width:801px) and (max-height:760px){
+ header{padding:13px 0}
+ .sala{padding:4px 0 16px}
+ nav{margin-top:18px}
+}
+@media(max-width:1010px){
+ nav{font-size:13px}
+ nav p{width:100%;justify-content:center;margin:0 0 8px}
+}
+@media(max-width:800px){
+ :root{--margem:16px}
+ header{padding:12px 0;gap:14px}
+ h1{font-size:26px}
+ h1 svg{width:29px}
+ header p{font-size:12px;padding-left:14px}
+ .sala{padding:4px 0 16px}
+ .painel{grid-template-columns:minmax(0,1fr);gap:6px;margin:auto;max-width:max(285px,calc((100svh - 350px)/1.375))}
+ h2{font-size:15px}
+ .rotulo{min-height:42px}
+ .ampliar{font-size:12px}
+ nav{display:grid;grid-template-columns:1fr 1fr;margin-top:16px;gap:3px 6px}
+ nav p{grid-column:1/-1}
+ nav button{background:#ffffff08;padding:0 4px;min-height:44px}
+ nav button:nth-of-type(3){margin:0}
+ nav button:nth-of-type(3)::before{display:none}
+}
+@media(min-width:530px) and (max-width:800px){
+ .painel{max-width:max(330px,calc((100svh - 305px)/1.375))}
+ nav{grid-template-columns:repeat(3,1fr)}
+}
+body:has(.aberta){overflow:hidden}
+.aberta{position:fixed;z-index:2;inset:0;display:grid;grid-template-rows:auto 1fr;background:#141412}
+.aberta .rotulo{padding-inline:var(--margem)}
+.aberta .tela{aspect-ratio:auto}
+.aberta iframe{width:100%;height:100%;transform:none!important}
+.filme{display:flex;align-items:center;gap:10px;font-size:14px;min-height:44px;padding:0 18px;border:1px solid var(--fio);border-radius:28px;margin-left:auto}
+.filme:hover,.filme[aria-pressed=true]{background:#f8efdf;color:#221d17}
+.filme svg{fill:currentColor;stroke:none;width:16px}
+.filme[aria-pressed=false] .parar,.filme[aria-pressed=true] .iniciar{display:none}
+header{position:relative}
+.progresso{position:absolute;bottom:-1px;height:2px;left:0;width:100%;background:var(--luz);transform-origin:left;transform:scaleX(0)}
+nav button.atual{box-shadow:inset 0 -2px 0 var(--luz)}
+@media(max-width:570px){header p{display:none}.filme{font-size:12px;min-height:40px;padding:0 13px;gap:6px}}
+@media(prefers-reduced-motion:reduce){.progresso{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <h1><svg aria-hidden="true" viewBox="0 0 54 40"><circle cx="27" cy="10.2" r="7.5" stroke="none" fill="currentColor"/><path d="M2 14q10-2 22 6t28 3M2 19q9-2 21 6t29 3M2 24q10-1 20 6t30 3M2 29q7-1 18 6t15 3M29 19q10-8 23-7M35 21q8-5 17-4"/></svg>Bruma</h1>
+ <p>Estudo de movimento</p>
+ <button type="button" class="filme" aria-pressed="false">
+   <svg aria-hidden="true" viewBox="0 0 20 20"><path class="iniciar" d="M4 2L18 10 4 18Z"/><path class="parar" d="M3 3h14v14H3z"/></svg>
+   <span>Ver sequência</span>
+ </button>
+ <span class="progresso" aria-hidden="true"></span>
+</header>
+<div class="sala">
+ <div class="painel">
+  <section>
+   <div class="rotulo"><h2><span>01</span>Original</h2><button class="ampliar" aria-expanded="false" aria-label="Ampliar Original"><span>Ampliar</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10V3h7m4 0h7v7m0 4v7h-7m-4 0H3v-7"/></svg></button></div>
+   <div class="tela"><iframe title="Bruma · Original"></iframe></div>
+  </section>
+  <section>
+   <div class="rotulo"><h2><span>02</span>Motion Design</h2><button class="ampliar" aria-expanded="false" aria-label="Ampliar Motion Design"><span>Ampliar</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10V3h7m4 0h7v7m0 4v7h-7m-4 0H3v-7"/></svg></button></div>
+   <div class="tela"><iframe title="Bruma · Motion Design"></iframe></div>
+  </section>
+ </div>
+ <nav aria-label="Controlar os dois sites">
+  <p><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 15 6-6m-4-2 3-3a4.95 4.95 0 0 1 7 7l-3 3M6 10l-3 3a4.95 4.95 0 0 0 7 7l3-3"/></svg>Em sincronia</p>
+  <button data-acao="rever"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v6h6M4 9a8.5 8.5 0 1 1 0 7"/></svg>Rever abertura</button>
+  <button data-acao="avancar">Próximo destaque<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+  <button data-acao="cafes">Catálogo</button>
+  <button data-acao="origem">Torrefação</button>
+  <button data-acao="guia">Guia de preparo</button>
+  <button data-acao="metodo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h17l-4-4M21 17H4l4 4"/></svg>Alternar método</button>
+ </nav>
+</div>
+</main>
+<script type="application/json" id="licencas">@licencas@</script>
+<script>
+'use strict';
+const recursos = @recursos@;
+const paginas = (@paginas@).map(html => html.replace(/@@(\d+)@@/g, (_,n) => recursos[n]));
+const quadros = [...document.querySelectorAll('iframe')];
+const secoes = [...document.querySelectorAll('section')];
+const controle = document.querySelector('nav');
+const filme = document.querySelector('.filme');
+const marca = document.querySelector('.progresso');
+const sequencia = [
+  [0,'rever'],[2200,'avancar'],[4250,'avancar'],[6300,'avancar'],
+  [8250,'cafes'],[10800,'origem'],[13200,'guia'],[15800,'metodo'],[17900,'metodo']
+];
+let sessao, barra;
+function parar(){
+  if (!sessao) return;
+  sessao.forEach(clearTimeout);
+  sessao = null;
+  cancelarPendente();
+  barra?.cancel();
+  filme.setAttribute('aria-pressed','false');
+  filme.querySelector('span').textContent='Ver sequência';
+  controle.querySelector('.atual')?.classList.remove('atual');
+}
+function cancelarPendente(){cancelAnimationFrame(espera)}
+filme.addEventListener('click', () => {
+  if (sessao) return parar();
+  filme.setAttribute('aria-pressed','true');
+  filme.querySelector('span').textContent='Parar sequência';
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    barra = marca.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:19750,easing:'linear'});
+  }
+  sessao = sequencia.map(([atraso,acao]) => setTimeout(()=>{
+    controle.querySelector('.atual')?.classList.remove('atual');
+    controle.querySelector('[data-acao='+acao+']').classList.add('atual');
+    executar(acao);
+  },atraso));
+  sessao.push(setTimeout(parar,19750));
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)parar()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')parar()});
+document.addEventListener('click',e=>{if(!filme.contains(e.target)) parar()},true);
+const cancelarAmpliacao = e => {
+  if (e.key === 'Escape' && !e.currentTarget.querySelector('dialog[open]')) {
+    document.querySelector('.aberta .ampliar')?.click();
+  }
+};
+document.addEventListener('keydown', cancelarAmpliacao);
+
+quadros.forEach((quadro,i) => {
+  const secao = secoes[i];
+  const botao = secao.querySelector('.ampliar');
+  const nome = botao.getAttribute('aria-label');
+  const escala = () => quadro.style.transform = 'scale(' + quadro.parentElement.getBoundingClientRect().width / 1280 + ')';
+  new ResizeObserver(escala).observe(quadro.parentElement);
+  escala();
+  botao.onclick = () => {
+    const ativa = secao.classList.toggle('aberta');
+    botao.setAttribute('aria-expanded', ativa);
+    botao.setAttribute('aria-label', ativa ? 'Voltar à comparação' : nome);
+    botao.querySelector('span').textContent = ativa ? 'Voltar à comparação' : 'Ampliar';
+    filme.inert = secoes[1-i].inert = controle.inert = ativa;
+    botao.focus({preventScroll:true});
+  };
+});
+
+function carregar(){
+  const botoes = controle.querySelectorAll('button');
+  botoes.forEach(b => b.disabled = true);
+  let prontos = 0;
+  quadros.forEach((quadro,i) => {
+    quadro.onload = () => {
+      quadro.contentDocument.addEventListener('keydown', cancelarAmpliacao);
+      for(const evento of ['keydown','wheel','pointerdown']) quadro.contentDocument.addEventListener(evento,parar,{passive:true});
+      if (++prontos === 2) botoes.forEach(b => b.disabled = false);
+    };
+    quadro.srcdoc = paginas[i];
+  });
+}
+let espera;
+function executar(acao){
+  cancelAnimationFrame(espera);
+  const painel = document.querySelector('.painel');
+  if(painel.getBoundingClientRect().top < 0 && painel.offsetHeight <= window.innerHeight){
+    painel.scrollIntoView({block:'start',behavior:'instant'});
+  }
+  if(acao === 'rever') return carregar();
+  const lojas = quadros.map(q => q.contentDocument);
+  const referencia = lojas[0];
+  lojas.forEach(doc => doc.querySelectorAll('dialog[open]').forEach(d => d.close()));
+  if(acao === 'avancar'){
+    const total = referencia.querySelectorAll('.cena').length;
+    const alvo = (+referencia.querySelector('.capa').dataset.cena + 1) % total;
+    lojas.forEach(doc => {
+      doc.defaultView.scrollTo({top:0,behavior:'instant'});
+      const atual = +doc.querySelector('.capa').dataset.cena;
+      if(atual !== alvo) doc.querySelector((atual + 1) % total === alvo ? '[data-proximo]' : '[data-anterior]').click();
+    });
+    return;
+  }
+  const id = acao === 'metodo' ? 'guia' : acao;
+  const destinos = lojas.map(doc => {
+    const alvo = doc.getElementById(id);
+    const janela = doc.defaultView;
+    const y = janela.scrollY + alvo.getBoundingClientRect().top - parseFloat(janela.getComputedStyle(alvo).scrollMarginTop);
+    const top = Math.min(y, doc.documentElement.scrollHeight - janela.innerHeight);
+    janela.scrollTo({top});
+    return {janela,top};
+  });
+  if(acao === 'metodo'){
+    const metodo = referencia.querySelector('[data-metodo][aria-pressed="false"]').dataset.metodo;
+    const inicio = performance.now();
+    function alternar(){
+      if(destinos.every(({janela,top}) => Math.abs(janela.scrollY-top)<2) || performance.now()-inicio > 1800){
+        lojas.forEach(doc => doc.querySelector('[data-metodo="'+metodo+'"]').click());
+      } else espera = requestAnimationFrame(alternar);
+    }
+    alternar();
+  }
+}
+controle.addEventListener('click', e => {
+  const botao = e.target.closest('button');
+  if(botao) executar(botao.dataset.acao);
+});
+carregar();
+</script>
+</body>
+</html>

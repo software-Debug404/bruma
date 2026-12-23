@@ -1,0 +1,166 @@
+/* Bruma em movimento. Em repouso a composição é a mesma do original. */
+:root {
+  --gesto: cubic-bezier(.24,.75,.2,1);
+  --passagem: cubic-bezier(.52,.02,.18,1);
+}
+.serra,.nevoa{display:none}
+.abertura h1>span,.abertura h1>em{display:inline-block}
+#atual,[data-contagem]{display:inline-block;font-variant-numeric:tabular-nums}
+
+@media (prefers-reduced-motion:no-preference) {
+  /* As camadas minerais só aparecem durante a troca. O contraste fica acima das fotos. */
+  .movimento .cena,.movimento .cena img{transition:none;transform:none}
+  .movimento .cena.ativa img,.movimento .abertura>*{animation:none}
+  .movimento .cena.fundo-anterior,.movimento .cena.fundo-novo{opacity:1}
+  .movimento .cena.fundo-anterior{z-index:1}
+  .movimento .cena.fundo-novo{z-index:4}
+  .movimento .fundo:after{z-index:6}
+  .movimento .serra,.movimento .nevoa{position:absolute;inset:0;pointer-events:none}
+  .movimento .serra{display:block;visibility:hidden}
+  .movimento .terracota{background:linear-gradient(105deg,#5d2818,#9a411d 75%,#bc6438);z-index:2}
+  .movimento .amanhecer{background:linear-gradient(105deg,#713018,#a65b31 38%,#edb475 86%,#f7d096);z-index:3}
+  .movimento .nevoa{
+    display:block;z-index:5;opacity:0;mix-blend-mode:screen;
+    mask-image:linear-gradient(90deg,transparent,#000 17%,#000 84%,transparent);
+    background:
+      radial-gradient(45% 14% at 39% 44%,#ebb38585,transparent),
+      radial-gradient(26% 9% at 17% 50%,#ffc78a6b,transparent),
+      radial-gradient(28% 12% at 63% 33%,#ffd49577,transparent)
+  }
+  .movimento .cabecalho .marca {transition:font-size .35s var(--fluido)}
+  .movimento .cab-linha:after{transform-origin:left;animation:risco 1.05s .1s var(--fluido) backwards}
+  .movimento .indice:before{transform-origin:left}
+  .movimento .abertura .indice:before,.movimento .vista .indice:before{animation:risco .88s .1s var(--fluido) backwards}
+  .movimento .trilho:before{transition:transform .82s var(--passagem)}
+  .movimento .descer svg{animation:indicar 1.05s 1.25s var(--gesto) both}
+  .movimento .capa .cta,.compra-acao,.circulo,.btn-sacola,.icone-compra,.menu-btn{
+    transition:background-color .28s,color .28s,border-color .28s,scale .28s var(--gesto),transform .38s var(--gesto)
+  }
+  .movimento :is(.capa .cta,.btn-sacola,.compra-acao,.circulo,.icone-compra,.menu-btn):active:not(:disabled),
+  .movimento .atalho:active .circulo{scale:.944;transition-duration:.09s}
+  .movimento .cta:is(:hover,:focus-visible) svg,
+  .movimento [data-proximo]:is(:hover,:focus-visible) svg {animation:seta .54s var(--gesto)}
+  .movimento [data-anterior]:is(:hover,:focus-visible) svg {animation:seta .54s var(--gesto) reverse}
+  .movimento .atalho:is(:hover,:focus-visible) .circulo, .movimento .lote:focus-within .circulo{transform:rotate(90deg)}
+  .movimento .lote .retrato img{transition:transform 1.05s var(--fluido),scale .92s var(--fluido)}
+  .movimento .lote:focus-within .retrato img{scale:1.035}
+  .movimento .lote h3,.movimento .serie{transition:color .35s,background-color .35s}
+  .movimento .lote:is(:hover,:focus-within) h3{color:var(--terra)}
+  .movimento .lote:is(:hover,:focus-within) .serie{color:var(--creme);background:var(--cafe)}
+
+  /* As entradas não escondem conteúdo à espera de JavaScript. */
+  .movimento .entrar.vista{animation:none}
+  .movimento .chamada.vista h2,.movimento .vista.receita h2,.movimento .vista.relato h2{
+    animation:subir-titulo .92s var(--fluido) backwards
+  }
+  .movimento .vista:is(.lote,.preparo-foto){--atraso:0s}
+  .movimento .lote.vista .retrato,.movimento .preparo-foto.vista{
+    animation:abrir-foto .93s var(--fluido) var(--atraso) backwards
+  }
+  .movimento .lote.vista .retrato img{animation:assentar 1.25s var(--fluido) var(--atraso) backwards}
+  .movimento .lote.vista .linha-lote,.movimento .lote.vista>p{
+    animation:subir .6s var(--fluido) calc(var(--atraso) + .15s) backwards
+  }
+  .movimento .vista.relato p:not(.indice),.movimento .vista.relato .texto-link{
+    animation:subir .85s .18s var(--fluido) backwards
+  }
+  .movimento .lote.vista:focus-within *{animation:none}
+  .movimento .lote .retrato{isolation:isolate}
+  .movimento .retrato::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(112deg,transparent 27%,#fff4cd26 48%,transparent 69%);
+    transform:translateX(-106%)
+  }
+  .movimento .lote:is(:hover,:focus-within) .retrato::after{transform:translateX(106%);transition:transform .94s var(--fluido)}
+  .movimento .origem{isolation:isolate}
+  @media (min-width:761px) {
+    .movimento .lote.vista:nth-child(2){--atraso:.10s}
+    .movimento .lote.vista:nth-child(3){--atraso:.2s}
+  }
+  @media (max-aspect-ratio:4/5) {
+    .movimento .capa .cena:not(:first-child){inset:0;height:100%;mask-image:none;background:#251b13}
+    .movimento .capa .cena:not(:first-child) img{top:31%;height:69%;mask-image:linear-gradient(transparent,#000 31%)}
+    .movimento .nevoa{top:25%}
+  }
+  @media (max-width:560px) and (max-aspect-ratio:4/5) {
+    .movimento .capa .cena:not(:first-child) img{top:37%;height:63%;mask-image:linear-gradient(transparent,#000 35%)}
+  }
+
+  /* A foto e as palavras percorrem distâncias diferentes na rolagem nativa. */
+  @supports (animation-timeline:view()) {
+    .movimento .capa {view-timeline-name:--serra;--profundidade:17%}
+    .movimento .capa .fundo{
+      animation:afastar linear both;animation-timeline:--serra;animation-range:exit 0% exit 100%
+    }
+    .movimento .capa-corpo{
+      animation:subir-encosta linear both;animation-timeline:--serra;animation-range:exit 0% exit 78%
+    }
+    .movimento .origem{view-timeline-name:--origem}
+    .movimento .origem:before{
+      content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+      mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);
+      background:radial-gradient(62% 17% at 43% 34%,#edcb9a99,transparent),radial-gradient(46% 12% at 78% 27%,#fcf0c899,transparent);
+      animation:nevoeiro linear both;animation-timeline:--origem;animation-range:entry 0% exit 90%
+    }
+    .movimento .origem>img{
+      animation:vale linear both;animation-timeline:--origem;animation-range:entry 0% exit 100%;
+      transform-origin:74% 49%
+    }
+    @media (max-width:760px) {
+      .movimento .capa{--profundidade:7%}
+      .movimento .origem>img{animation:none}
+    }
+  }
+}
+@keyframes risco{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes indicar{0%,100%{translate:0}50%{translate:0 9px}}
+@keyframes seta{0%,100%{translate:0;opacity:1}40%{translate:65% 0;opacity:0}41%{translate:-70% 0;opacity:0}}
+@keyframes subir-titulo{from{opacity:.18;clip-path:inset(0 -10% 94%);transform:translateY(.42em)}to{opacity:1;clip-path:inset(-22% -10% -22%);transform:none}}
+@keyframes abrir-foto{from{clip-path:inset(0 0 94% 0)}to{clip-path:inset(0)}}
+@keyframes assentar{from{scale:1.145}to{scale:1}}
+@keyframes afastar{from{transform:none}to{transform:translateY(var(--profundidade))}}
+@keyframes subir-encosta{from{transform:none;opacity:1}to{transform:translateY(-7%);opacity:.26}}
+@keyframes nevoeiro{from{opacity:.88;transform:translate(-14%,12%)}60%{opacity:.12}to{opacity:.65;transform:translate(15%,-12%)}}
+@keyframes vale{from{transform:translateY(-5%) scale(1.095)}to{transform:translateY(5%) scale(1)}}
+
+/* Compra e navegação. Os diálogos continuam nativos, inclusive ao pressionar Esc. */
+@media(prefers-reduced-motion:no-preference) {
+  .movimento #painel-compra{grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+  .movimento #painel-compra .item-sacola img{position:relative;transform-origin:0 0;z-index:2;pointer-events:none}
+  .movimento #painel-compra .item-dados:focus-within{opacity:1!important;transform:none!important}
+  .movimento #painel-compra[data-tela="sacola"] .compra-corpo{animation:none}
+  .movimento #painel-compra[open] .produto-foto{animation:assentar .78s var(--fluido)}
+  .movimento #painel-compra[open] .produto-dados,
+  .movimento #painel-compra[open] .moagem,
+  .movimento #painel-compra[open] .quantidade-produto{animation:subir .52s .1s var(--fluido) backwards}
+  .movimento #painel-compra[open] .moagem{animation-delay:.14s}
+  .movimento #painel-compra[open] .quantidade-produto{animation-delay:.18s}
+  .movimento #painel-compra[open] .compra-rodape{animation:clarear .26s var(--fluido)}
+  .movimento .compra-mensagem>svg{animation:insignia .62s var(--fluido) backwards}
+  .movimento :is(.menu,#sabores)[open] :is(nav a,.escolhas button){animation:subir .47s var(--fluido) backwards}
+  .movimento :is(.menu,#sabores)[open] :is(nav a,.escolhas button):nth-child(2){animation-delay:.065s}
+  .movimento :is(.menu,#sabores)[open] :is(nav a,.escolhas button):nth-child(3){animation-delay:.13s}
+  .movimento .escolhas button span{transition:translate .36s var(--gesto)}
+  .movimento .escolhas button:is(:focus-visible,:hover) span{translate:5px 0}
+  @supports (transition-behavior:allow-discrete) {
+    .movimento dialog,.movimento dialog::backdrop{
+      --tempo:.28s;
+      transition:opacity var(--tempo) ease, translate var(--tempo) var(--gesto),
+        display var(--tempo) allow-discrete, overlay var(--tempo) allow-discrete
+    }
+    .movimento dialog:not([open]),.movimento dialog:not([open])::backdrop{opacity:0;pointer-events:none}
+    .movimento dialog[open],.movimento dialog[open]::backdrop,.movimento #painel-compra[open]{
+      --tempo:.44s;animation:none;opacity:1;translate:0 0
+    }
+    .movimento #painel-compra:not([open]){translate:100% 0}
+    .movimento .menu:not([open]){translate:0 -100%}
+    .movimento #sabores:not([open]){translate:0 18px}
+    @starting-style {
+      .movimento #painel-compra[open]{translate:100% 0;opacity:1}
+      .movimento .menu[open]{translate:0 -100%;opacity:1}
+      .movimento #sabores[open]{translate:0 22px;opacity:0}
+      .movimento dialog[open]::backdrop{opacity:0}
+    }
+  }
+}
+@keyframes insignia{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}

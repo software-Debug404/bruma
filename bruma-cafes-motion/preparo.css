@@ -1,0 +1,76 @@
+/* O controle fica no lugar enquanto a nova receita e o utensílio mudam juntos. */
+#guia .metodos { position: relative }
+#guia .metodos.com-marcador button { border-bottom-color: transparent }
+#guia .metodos button[data-rotulo]::after {
+  content: attr(data-rotulo);
+  visibility: hidden;
+  display: block;
+  height: 0;
+  font-weight: 600;
+}
+#guia .metodos.com-marcador::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  height: 2px;
+  background: var(--terra);
+  transform-origin: left center;
+  transform: translateX(var(--inicio)) scaleX(var(--largura));
+  pointer-events: none;
+}
+#guia .medidas dd, #guia .instrucao span { white-space: nowrap }
+#guia .alterou {
+  color: var(--terra);
+  text-decoration: underline var(--dourado) .06em;
+  text-underline-offset: .14em;
+}
+#guia .tempo { position: relative }
+#guia .tempo::before, #guia .tempo::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -14px;
+  height: 3px;
+  transform-origin: left center;
+  opacity: 0;
+  background: var(--fio);
+  pointer-events: none;
+}
+#guia .tempo::after {
+  background: var(--terra);
+  transform: scaleX(var(--restante,1));
+}
+#guia .contando::before, #guia .contando::after { opacity: 1 }
+#guia .contando time { color: var(--terra) }
+#guia .contando #aviso-tempo:not(.sr) { font-weight: 600 }
+
+@media (prefers-reduced-motion:no-preference) {
+  /* A borda curva revela o segundo método sem sobrepor duas jarras translúcidas. */
+  @supports (clip-path:circle(0%)) {
+    #guia [data-foto] {
+      opacity: 1;
+      transition: clip-path .96s var(--fluido), scale 1.05s var(--fluido);
+    }
+    #guia [data-foto="prensa"] { clip-path: circle(130% at 100% 52%) }
+    #guia [data-foto="prensa"][aria-hidden="true"] { clip-path: circle(0% at 100% 52%) }
+    #guia [data-foto][aria-hidden="true"] { scale: 1.085 }
+  }
+  #guia .metodos.com-marcador::after { transition: transform .46s var(--fluido) }
+  #guia .metodos button { transition: color .28s var(--fluido) }
+  #guia .medidas dd, #guia #numero {
+    transition: color .36s var(--fluido), text-decoration-color .36s var(--fluido);
+  }
+  #guia .alterou:is(dd,#numero) { transition: none }
+  #guia .contando::before, #guia .contando::after {
+    transition: opacity .24s, transform .85s linear;
+  }
+  @media (max-width:760px) {
+    #guia [data-foto][aria-hidden="true"] { scale: 1.04 }
+    #guia [data-foto="prensa"] { clip-path: circle(130% at 50% 100%) }
+    #guia [data-foto="prensa"][aria-hidden="true"] { clip-path: circle(0% at 50% 100%) }
+  }
+}
+@media (forced-colors:active) {
+  #guia .metodos.com-marcador button[aria-pressed="true"] { border-bottom-color: currentColor }
+}
