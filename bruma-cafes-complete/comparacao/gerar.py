@@ -64,6 +64,9 @@ def pagina(pasta, indice):
 
     def atributo(m):
         nome, aspas, caminho = m.groups()
+        # Preserve o crédito sem permitir recursos remotos na página autônoma.
+        if nome.startswith('href') and caminho == 'https://cowboydev.com.br/':
+            return m[0]
         if nome.startswith('srcset') and not caminho.startswith('data:'):
             caminho = re.sub(r'(^|,\s*)([^,\s]+)', lambda item: item[1] + incluir(item[2]), caminho)
         else:

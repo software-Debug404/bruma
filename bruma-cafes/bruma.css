@@ -434,3 +434,15 @@ dialog::backdrop{background:rgba(22,13,7,.52);backdrop-filter:blur(5px)}
   .cabecalho .btn-sacola{min-height:38px}
   .cabecalho:not(.compacta) .cab-linha:after{background:linear-gradient(90deg,#fffae449,#fff8e447 36%,transparent 57%)}
 }
+
+@media(min-width:801px){
+ .final{display:grid;grid-template-columns:1fr auto 1fr}
+ .final span:last-child{text-align:right}
+}
+@media(max-width:800px){
+ .rodape .final{flex-direction:column;align-items:flex-start;gap:5px}
+ .final .credito{order:1;margin-top:6px}
+}
+.credito .fa-heart{display:inline-block;width:1em;height:.91em;vertical-align:-.09em;background:#ff8575;clip-path:polygon(50% 98%,9% 54%,3% 44%,0 32%,1% 22%,5% 13%,13% 5%,23% 2%,34% 3%,43% 8%,50% 17%,57% 8%,66% 3%,77% 2%,87% 5%,95% 13%,99% 22%,100% 32%,97% 44%,91% 54%)}
+.credito a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:.22em;text-decoration-color:#ffffff65;padding-block:.4em}
+.credito a:is(:hover,:focus-visible){color:#ffb697;text-decoration-color:currentColor}

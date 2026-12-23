@@ -11,7 +11,7 @@
 *{box-sizing:border-box}
 :root{color-scheme:dark;--luz:#efbb8a;--fraco:#b7b3ab;--fio:#ffffff24;--margem:clamp(20px,3vw,82px)}
 body{margin:0;background:#141412;color:#faf5eb;font:500 14px/1.35 DM,sans-serif;-webkit-font-smoothing:antialiased}
-main{width:min(100%,2450px);padding:0 var(--margem);margin:auto;min-height:100svh;display:flex;flex-direction:column}
+main{width:min(100%,2450px);padding:0 var(--margem);margin:auto;min-height:calc(100svh - var(--altura-credito));display:flex;flex-direction:column}
 h1,h2,p{margin:0}
 button{font:inherit;color:inherit;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:focus-visible{outline:2px solid var(--luz);outline-offset:3px}
@@ -67,7 +67,7 @@ nav button:nth-of-type(3)::before{content:"";position:absolute;left:-8px;top:11p
  h1 svg{width:29px}
  header p{font-size:12px;padding-left:14px}
  .sala{padding:4px 0 16px}
- .painel{grid-template-columns:minmax(0,1fr);gap:6px;margin:auto;max-width:max(285px,calc((100svh - 350px)/1.375))}
+ .painel{grid-template-columns:minmax(0,1fr);gap:6px;margin:auto;max-width:max(285px,calc(((100svh - var(--altura-credito)) - 350px)/1.375))}
  h2{font-size:15px}
  .rotulo{min-height:42px}
  .ampliar{font-size:12px}
@@ -78,7 +78,7 @@ nav button:nth-of-type(3)::before{content:"";position:absolute;left:-8px;top:11p
  nav button:nth-of-type(3)::before{display:none}
 }
 @media(min-width:530px) and (max-width:800px){
- .painel{max-width:max(330px,calc((100svh - 305px)/1.375))}
+ .painel{max-width:max(330px,calc(((100svh - var(--altura-credito)) - 305px)/1.375))}
  nav{grid-template-columns:repeat(3,1fr)}
 }
 body:has(.aberta){overflow:hidden}
@@ -95,6 +95,13 @@ header{position:relative}
 nav button.atual{box-shadow:inset 0 -2px 0 var(--luz)}
 @media(max-width:570px){header p{display:none}.filme{font-size:12px;min-height:40px;padding:0 13px;gap:6px}}
 @media(prefers-reduced-motion:reduce){.progresso{display:none}}
+:root{--altura-credito:42px}
+.credito{display:grid;place-items:center;min-height:var(--altura-credito);color:var(--fraco);font-size:13px;border-top:1px solid var(--fio)}
+.credito a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(max-width:800px),(max-height:540px){:root{--altura-credito:34px}.credito{font-size:12px}}
+.credito .fa-heart{display:inline-block;width:1em;height:.91em;vertical-align:-.09em;background:#ff8575;clip-path:polygon(50% 98%,9% 54%,3% 44%,0 32%,1% 22%,5% 13%,13% 5%,23% 2%,34% 3%,43% 8%,50% 17%,57% 8%,66% 3%,77% 2%,87% 5%,95% 13%,99% 22%,100% 32%,97% 44%,91% 54%)}
+.credito a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:.22em;text-decoration-color:#ffffff65;padding-block:.4em}
+.credito a:is(:hover,:focus-visible){color:#ffb697;text-decoration-color:currentColor}
 </style>
 </head>
 <body>
@@ -130,6 +137,7 @@ nav button.atual{box-shadow:inset 0 -2px 0 var(--luz)}
  </nav>
 </div>
 </main>
+<footer class="credito"><p>Feito com <i class="fa-solid fa-heart" aria-hidden="true"></i> por <a href="https://cowboydev.com.br/" target="_blank" rel="noopener noreferrer">CowBoyDev</a></p></footer>
 <script type="application/json" id="licencas">@licencas@</script>
 <script>
 'use strict';
@@ -192,7 +200,7 @@ quadros.forEach((quadro,i) => {
     botao.setAttribute('aria-expanded', ativa);
     botao.setAttribute('aria-label', ativa ? 'Voltar à comparação' : nome);
     botao.querySelector('span').textContent = ativa ? 'Voltar à comparação' : 'Ampliar';
-    filme.inert = secoes[1-i].inert = controle.inert = ativa;
+    filme.inert = secoes[1-i].inert = controle.inert = document.querySelector('footer').inert = ativa;
     botao.focus({preventScroll:true});
   };
 });

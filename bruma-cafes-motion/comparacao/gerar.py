@@ -39,6 +39,9 @@ def incluir(arquivo):
 
 def pagina(pasta):
     def embutir(m):
+        # O crédito é um link de navegação. Não tente carregar o site como arquivo.
+        if m[1].startswith('href') and m[3] == 'https://cowboydev.com.br/':
+            return m[0]
         caminho = pasta / m[3].split('?')[0]
         dados = incluir(caminho)
         numero = recursos.setdefault(dados, len(recursos))

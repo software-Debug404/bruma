@@ -4,15 +4,17 @@
 
 Na primeira Bruma, a capa convida a conhecer a origem do café. Na segunda, o contorno das serras conduz a passagem de uma cena para outra. Na terceira, a própria embalagem guia a escolha do lote, da paisagem ao catálogo.
 
-[**Baixar o projeto completo em ZIP**](https://github.com/software-Debug404/bruma/archive/refs/heads/main.zip) · [Vídeo da comparação em MP4](docs/bruma-tres-versoes.mp4) · [Comparador das três versões](bruma-cafes-complete/comparar.html)
+[**Comparar as três versões online**](https://cowboydev.com.br/bruma/) · [**Baixar o projeto completo em ZIP**](https://github.com/software-Debug404/bruma/archive/refs/heads/main.zip) · [Vídeo da comparação em MP4](docs/bruma-tres-versoes.mp4) · [Comparador das três versões](bruma-cafes-complete/comparar.html)
 
 ![Comparador em tela larga. Original e Motion exibem a serra ao amanhecer. Complete coloca a embalagem sobre uma paisagem ilustrada.](docs/bruma-tres-versoes.jpg)
 
 ## Como experimentar
 
-1. Baixe o ZIP, extraia a pasta e abra o **`index.html` da raiz** no navegador. Ele leva direto ao comparador.
+1. Abra [cowboydev.com.br/bruma](https://cowboydev.com.br/bruma/) ou, para usar offline, extraia o ZIP e abra o **`index.html` da raiz** no navegador. Ambos levam ao comparador.
 2. Clique em **Ver sequência**. Em 20 segundos, as três lojas percorrem a abertura, os destaques, o catálogo, a torrefação e o guia de preparo. Pressione **Esc** para interromper.
 3. Alterne entre **Computador** e **Celular**. Use **Ampliar** para explorar uma versão ou os controles inferiores para repetir a mesma ação nas três.
+
+Para visitar cada loja em tela cheia, abra [Original](https://cowboydev.com.br/bruma/bruma-cafes/), [Motion Design](https://cowboydev.com.br/bruma/bruma-cafes-motion/) ou [Complete Experience](https://cowboydev.com.br/bruma/bruma-cafes-complete/).
 
 Para levar apenas o comparador, baixe [`bruma-cafes-complete/comparar.html`](bruma-cafes-complete/comparar.html) pelo botão **Download raw file** do GitHub. Esse arquivo contém as três lojas, inclusive imagens, fontes e scripts. Abra-o localmente com JavaScript habilitado. A experiência funciona offline, sem instalar dependências.
 
@@ -64,6 +66,10 @@ python3 bruma-cafes-complete/comparacao/gerar.py
 ```
 
 No Windows, substitua `python3` por `py -3`. O primeiro comando atualiza a comparação entre duas lojas e o segundo atualiza a comparação entre as três.
+
+### Publicação em `/bruma/`
+
+O servidor usa uma cópia de `bruma-cafes-complete/comparar.html` como `index.html` de `/bruma/`. Assim o comparador abre diretamente no endereço principal. Para manter os links individuais, publique as três pastas irmãs com seus arquivos HTML, CSS, JavaScript e `assets/`. Ao atualizar o site, regenere os comparadores antes de copiar os arquivos. A pasta `docs/` e os geradores Python ficam apenas no repositório.
 
 ## Créditos
 
