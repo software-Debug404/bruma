@@ -1,0 +1,72 @@
+{
+  "caparao": {
+    "grande": 1122,
+    "mini": 480,
+    "sha256": "ea85edde136133ce22c4bfcbc81748b1de670e329f91b3ab7b8eff0765eacee2"
+  },
+  "cerrado": {
+    "grande": 1122,
+    "mini": 480,
+    "sha256": "90cf7ad59b0f27100e12f9eae881f67c1939d7f5e1e49aa6f58f74beead3c7d5"
+  },
+  "colheita": {
+    "grande": 1672,
+    "mini": 960,
+    "sha256": "adff2ce12afe27b47fdf9f3a958b235fe9e32a02cf89c4bd0a0fc06007f87b3f"
+  },
+  "fazenda": {
+    "grande": 1672,
+    "mini": 960,
+    "sha256": "0b7f10fe3cf56760d67aa298a8ca2d62f782b2b8302970232416a4087ec6bc7c"
+  },
+  "mantiqueira": {
+    "grande": 1122,
+    "mini": 480,
+    "sha256": "8ddb15357946f0ab7bc4e747a72ced426ee1a021e12f8e63fff346016dc03568"
+  },
+  "prensa": {
+    "grande": 1254,
+    "mini": 800,
+    "sha256": "94a80a9143f594b793e57de10014aae00cc01a474676f80460cfef4a00b54250"
+  },
+  "preparo": {
+    "grande": 1672,
+    "mini": 960,
+    "sha256": "578c583a78a53e673941bd3ce77105a2789577949235926f80286a682c726354"
+  },
+  "serra": {
+    "grande": 1672,
+    "mini": 960,
+    "sha256": "431c4bf28e262bbf08fdb96bdc749295f1581ebadd22a8cb77f94eb6924caca6"
+  },
+  "serra-mobile": {
+    "grande": 941,
+    "mini": 620,
+    "sha256": "d0dc66f068017fde2388bdcb2c7c543be867c92637ea42239b32f711b7bf6adb"
+  },
+  "serra-quadrada": {
+    "grande": 1254,
+    "mini": 800,
+    "sha256": "437cc48846d32f586d388923a2306f07ab606c5da513babfa2d103eba2a01c26"
+  },
+  "torra": {
+    "grande": 1122,
+    "mini": 800,
+    "sha256": "4eea0b345177325f4afd57ccc98a70165e19f535cabb34e7834d9cb10e16de06"
+  },
+  "vale-caparao": {
+    "grande": 1672,
+    "mini": 960,
+    "sha256": "d22277e7ebfca3ec9de250dac6be087f837d94b5cdb0ff90454cbed99f120b38"
+  },
+  "vale-cerrado": {
+    "grande": 1672,
+    "mini": 960,
+    "sha256": "374313b910615566165df01771725a8315719324bf6986661632b7f9c39a4e28"
+  },
+  "vale-mantiqueira": {
+    "grande": 1672,
+    "mini": 960,
+    "sha256": "686dd592647a22a0b8a8b2fe4e947f5f38c36fa05c95c0047460adad06a95adb"
+  }
+}

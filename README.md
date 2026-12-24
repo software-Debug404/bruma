@@ -69,7 +69,22 @@ No Windows, substitua `python3` por `py -3`. O primeiro comando atualiza a compa
 
 ### Publicação em `/bruma/`
 
-O servidor usa uma cópia de `bruma-cafes-complete/comparar.html` como `index.html` de `/bruma/`. Assim o comparador abre diretamente no endereço principal. Para manter os links individuais, publique as três pastas irmãs com seus arquivos HTML, CSS, JavaScript e `assets/`. Ao atualizar o site, regenere os comparadores antes de copiar os arquivos. A pasta `docs/` e os geradores Python ficam apenas no repositório.
+Para hospedar a comparação, gere a versão web em uma pasta nova ou vazia, fora do repositório. Ela mostra o cabeçalho enquanto as três lojas carregam em arquivos separados. Imagens e fontes são compartilhadas. As miniaturas em AVIF atendem às prévias. Ao ampliar uma loja, o navegador escolhe a resolução adequada à tela. As imagens WebP continuam disponíveis para navegadores sem suporte a AVIF.
+
+```sh
+python3 bruma-cafes-complete/comparacao/gerar.py --publicar ../bruma-publico
+python3 -m http.server 8080 --bind 127.0.0.1 --directory ../bruma-publico
+```
+
+1. Confira a [prévia local](http://127.0.0.1:8080/) e teste o catálogo, a troca de método, a sacola e a ampliação. A versão web requer HTTP para que as três lojas compartilhem a mesma origem. Para abrir pelo próprio arquivo, use um dos comparadores offline.
+2. Faça uma cópia da versão publicada. Envie apenas a pasta `assets/` gerada e, por último, o `index.html` gerado para a pasta pública `bruma/`. Mantenha as licenças, os nomes e as subpastas intactos. Deixe fora da hospedagem o repositório, os geradores, os backups e a pasta `docs/`.
+3. Verifique a página publicada em uma janela privada. Se usar nomes de arquivos sem versão, configure revalidação de HTML e cache curto para os demais recursos. A demonstração usa `noindex,nofollow` para ficar fora dos resultados de busca.
+
+### Atualizar as imagens
+
+Substitua a imagem WebP nas lojas desejadas e regenere os comparadores. Ao montar a publicação, o gerador compara cada WebP com o registro em [origens.json](bruma-cafes-complete/assets/avif/origens.json). Se a foto mudou ou faltar uma versão AVIF, a loja usa o WebP atualizado. A comparação offline mantém as imagens WebP incorporadas.
+
+Para voltar a oferecer AVIF, converta o WebP em dois arquivos na pasta [avif](bruma-cafes-complete/assets/avif/), mantendo o enquadramento e a proporção. Use o nome da foto com extensão `.avif` na versão grande e o sufixo `-mini.avif` na pequena. Depois, atualize `mini` e `grande` no registro com as larguras em pixels e `sha256` com a soma SHA-256 do WebP usado na conversão. Gere novamente a publicação em outra pasta vazia.
 
 ## Créditos
 

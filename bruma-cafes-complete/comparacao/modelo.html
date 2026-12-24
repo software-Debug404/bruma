@@ -5,12 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#171613">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline' data:; script-src 'unsafe-inline' data:; frame-src about: 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: 'self'; font-src data: 'self'; style-src 'unsafe-inline' data:; script-src 'unsafe-inline' data:; frame-src about: 'self'; form-action 'none'">
 <link rel="icon" href="data:,">
-<title>Bruma · Comparar versões</title>
+<title>Bruma Cafés · Compare três versões da loja de cafés especiais</title>
+<meta name="description" content="Compare as versões Original, Motion e Complete da Bruma Cafés. Explore os lotes de Minas Gerais e teste o guia de preparo em três lojas de demonstração.">
+@metas@
 <style>
-@font-face{font-family:DM;src:url("@dm-sans@");font-weight:400 700}
-@font-face{font-family:Fraunces;src:url("@fraunces@");font-weight:600}
+@font-face{font-family:DM;font-display:swap;src:url("@dm-sans@");font-weight:400 700}
+@font-face{font-family:Fraunces;font-display:swap;src:url("@fraunces@");font-weight:600}
 *{box-sizing:border-box}
 :root{
   color-scheme:dark;--papel:#171613;--creme:#faf3e5;--cinza:#bdb8af;--sol:#efb580;--fio:#ffffff26;
@@ -197,7 +199,7 @@ body:has(.aberta){overflow:hidden}
    <button aria-label="Computador" title="Computador" data-modo="computador" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg><span>Computador</span></button>
    <button aria-label="Celular" title="Celular" data-modo="celular" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5.5" y="1.5" width="13" height="21" rx="2.5"/><path d="M11 19h2"/></svg><span>Celular</span></button>
   </div>
-  <button class="filme" aria-pressed="false">
+  <button class="filme" aria-pressed="false" disabled>
    <svg aria-hidden="true" viewBox="0 0 20 20"><path class="iniciar" d="M4 2L18 10 4 18Z"/><path class="parar" d="M3 3h14v14H3z"/></svg>
    <span>Ver sequência</span><small aria-hidden="true">20 s</small>
   </button>
@@ -243,16 +245,7 @@ body:has(.aberta){overflow:hidden}
 <script type="application/json" id="licencas">@licencas@</script>
 <script>
 'use strict';
-const recursos = @recursos@;
-const embutir = texto => texto.replace(/@@(\d+)@@/g, (_, i) => recursos[i]);
-// O gerador lista as dependências de cada folha de estilo ou script antes do próprio arquivo.
-recursos.forEach((dado, i) => {
-  if (Array.isArray(dado)) {
-    const [tipo, fonte] = dado;
-    recursos[i] = 'data:' + tipo + ';charset=utf-8,' + encodeURIComponent(embutir(fonte)).replaceAll("'", '%27');
-  }
-});
-const paginas = (@paginas@).map(embutir);
+@carregador@
 const quadros = [...document.querySelectorAll('iframe')];
 const secoes = [...document.querySelectorAll('section')];
 const nav = document.querySelector('nav');
@@ -292,6 +285,18 @@ document.addEventListener('keydown', atalho);
 document.addEventListener('visibilitychange', () => { if (document.hidden) parar() });
 document.addEventListener('click', e => { if (!filme.contains(e.target)) parar() }, true);
 
+// Os quadros são reduzidos na comparação e ocupam a janela quando ampliados.
+// Informe ao navegador a largura exibida, em vez da largura interna do iframe.
+function dimensionarFotos(quadro) {
+  const fontes = quadro.contentDocument?.querySelectorAll('source[data-escala]');
+  if (!fontes?.length) return;
+  const largura = quadro.getBoundingClientRect().width;
+  for (const fonte of fontes) {
+    const tamanho = Math.ceil(largura * Number(fonte.dataset.escala)) + 'px';
+    if (fonte.sizes !== tamanho) fonte.sizes = tamanho;
+  }
+}
+
 function carregar() {
   const botoes = document.querySelectorAll('nav button,.modo button,.ampliar');
   botoes.forEach(b => b.disabled = true);
@@ -300,7 +305,8 @@ function carregar() {
   quadros.forEach((quadro, i) => {
     quadro.onload = () => {
       const doc = quadro.contentDocument;
-      if (!doc.getElementById('inicio')) return;
+      if (!doc?.getElementById('inicio')) return;
+      dimensionarFotos(quadro);
       quadro.onload = null;
       doc.addEventListener('keydown', atalho);
       for (const evento of ['keydown', 'wheel', 'pointerdown']) {
@@ -311,7 +317,7 @@ function carregar() {
         filme.disabled = false;
       }
     };
-    quadro.srcdoc = paginas[i];
+    quadro.@atributo@ = paginas[i];
   });
 }
 
@@ -363,6 +369,7 @@ quadros.forEach((quadro, i) => {
   const ajustar = () => {
     const escala = quadro.parentElement.getBoundingClientRect().width / quadro.offsetWidth;
     quadro.style.transform = 'scale(' + escala + ')';
+    dimensionarFotos(quadro);
   };
   const observador = new ResizeObserver(ajustar);
   observador.observe(quadro.parentElement);
