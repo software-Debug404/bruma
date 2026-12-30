@@ -83,7 +83,6 @@ dialog::backdrop{background:#061e1899;backdrop-filter:blur(6px)}
 .rotulo{left:var(--lado);right:var(--lado);bottom:6.5%;display:flex;align-items:flex-end;justify-content:space-between;pointer-events:none}
 .lote-legenda{max-width:34%;text-shadow:0 2px 18px #05170f9e}
 .lote-legenda h2{font-size:clamp(54px,min(5.6vw,9svh),108px);margin:.12em 0 .14em}
-.lote-legenda .miudo i{width:30px;height:1px;background:currentColor;opacity:.75}
 #sabor,#torra{font-size:clamp(15px,1.18vw,23px);font-weight:450}
 .lote-preco{text-align:right;pointer-events:auto}
 #torra{margin:0 7px 16px 0;text-shadow:0 1px 7px #142516}
@@ -342,7 +341,6 @@ html:not(.pronto) .passagem .ico{display:none}
  .lote-preco .botao{font-size:12px;padding:0 13px;gap:15px;min-height:42px}
  #sabor,#torra{font-size:11px}
  .lote-legenda .miudo{font-size:9px;gap:6px}
- .lote-legenda .miudo i{width:10px}
 }
 
 @media(min-width:801px){

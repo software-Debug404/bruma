@@ -29,8 +29,6 @@
   }
   .movimento .cabecalho .marca {transition:font-size .35s var(--fluido)}
   .movimento .cab-linha:after{transform-origin:left;animation:risco 1.05s .1s var(--fluido) backwards}
-  .movimento .indice:before{transform-origin:left}
-  .movimento .abertura .indice:before,.movimento .vista .indice:before{animation:risco .88s .1s var(--fluido) backwards}
   .movimento .trilho:before{transition:transform .82s var(--passagem)}
   .movimento .descer svg{animation:indicar 1.05s 1.25s var(--gesto) both}
   .movimento .capa .cta,.compra-acao,.circulo,.btn-sacola,.icone-compra,.menu-btn{
